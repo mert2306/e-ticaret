@@ -1,0 +1,103 @@
+@model ShopViewModel
+@{
+    ViewData["Title"] = "Hidrofor ve Pompa Merkezi";
+    ViewData["MetaDescription"] = "Hidrofor, dalgıç, santrifüj ve endüstriyel pompa çözümlerini Enes Teknik güvencesiyle keşfedin.";
+    var products = Model.Urunler?.ToList() ?? [];
+    var featured = products.Where(p => p.IsFeatured).Take(8).ToList();
+    if (featured.Count == 0) featured = products.OrderByDescending(p => p.CreatedAt).Take(8).ToList();
+    var categories = Model.Kategoriler?.Take(8).ToList() ?? [];
+    var categoryFallbacks = new[] { "28fbebbb9fa46401.png", "8aee25e8e2e0c57d.jpg", "3f1c399eaa2c12d8.png", "51a2e5c54e1d409d.jpg", "c60dcb2631dfe3f1.png", "4dfd79a09f2c9b20.jpg", "1b4a1980582c200d.jpg", "39a99171ec33de09.jpg" };
+}
+
+<section class="home-hero">
+    <div class="site-container home-hero-grid">
+        <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-hero-parallax>
+            <div class="hero-frame-meta" aria-hidden="true"><span>ENES TEKNİK / POMPA SİSTEMLERİ</span><span>İSTANBUL · KARAKÖY</span></div>
+            <div class="carousel-indicators"><button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Birinci görsel"></button><button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="İkinci görsel"></button></div>
+            <div class="carousel-inner h-100">
+                <div class="carousel-item active"><a class="hero-media" asp-action="Magaza"><img src="~/enes-theme/images/site/487f470f1649e0c4.jpg" alt="Yeni ev tipi hidrofor serisi"></a><div class="hero-caption"><span class="hero-kicker"><b></b> 01 / HİDROFOR SİSTEMLERİ</span><strong>Basıncı <em>güvenle</em><br>yönetin.</strong><p>Sessiz, kompakt ve enerji verimli yeni nesil çözümler.</p><a class="hero-action" asp-action="Magaza"><span>Ürünleri incele</span><i class="bi bi-arrow-up-right"></i></a></div></div>
+                <div class="carousel-item"><a class="hero-media" asp-action="Iletisim"><img src="~/enes-theme/images/site/45319479659e0bbb.png" alt="Pompa sistemleri teknik destek"></a><div class="hero-caption"><span class="hero-kicker"><b></b> 02 / TEKNİK DANIŞMANLIK</span><strong>Doğru pompayı<br><em>birlikte</em> seçelim.</strong><p>Projenize uygun kapasite, marka ve sistem seçimi için uzman desteği.</p><a class="hero-action" asp-action="Iletisim"><span>Bize ulaşın</span><i class="bi bi-arrow-up-right"></i></a></div></div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Önceki"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Sonraki"><span class="carousel-control-next-icon"></span></button>
+        </div>
+        <div class="hero-side">
+            <a class="hero-side-card hero-side-card-light" asp-action="Markalar" data-reveal><span class="hero-side-index">01</span><span class="hero-side-arrow"><i class="bi bi-arrow-up-right"></i></span><div class="hero-side-media"><img src="~/enes-theme/images/site/499afc00a78b6c0d.png" alt="Profesyonel pompa markaları"></div><div class="hero-side-copy"><small>MARKA PORTFÖYÜ</small><strong>Dünya markaları.<br>Teknik uzmanlık.</strong></div></a>
+            <a class="hero-side-card hero-side-card-photo" asp-action="Magaza" data-reveal><span class="hero-side-index">02</span><span class="hero-side-arrow"><i class="bi bi-arrow-up-right"></i></span><div class="hero-side-media"><img src="~/enes-theme/images/site/5531e6bc590f346a.jpg" alt="Drenaj ve dalgıç pompaları"></div><div class="hero-side-copy"><small>PROFESYONEL SERİ</small><strong>Zorlu koşullar için<br>drenaj çözümleri.</strong></div></a>
+        </div>
+    </div>
+</section>
+
+<section class="section-space">
+    <div class="site-container">
+        <div class="section-title"><h2>ÜRÜN GRUPLARI</h2><a class="section-link" asp-action="Magaza">TÜMÜNÜ GÖR</a></div>
+        @if (categories.Count > 0)
+        {
+            <div class="row g-3 g-lg-4">
+                @for (var index = 0; index < categories.Count; index++)
+                {
+                    var category = categories[index];
+                    var fallbackFolder = index == 4 ? "products" : "site";
+                    var imageUrl = string.IsNullOrWhiteSpace(category.ImageUrl) ? $"/enes-theme/images/{fallbackFolder}/{categoryFallbacks[index]}" : category.ImageUrl;
+                    <div class="col-6 col-lg-3" data-reveal><a class="category-tile d-block" asp-action="Magaza" asp-route-kategoriId="@category.Id"><img src="@imageUrl" alt="@category.Ad" loading="lazy"><span>@category.Ad.ToUpperInvariant()</span></a></div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state"><i class="bi bi-grid"></i><h3>Kategoriler hazırlanıyor</h3><p>Ürün grupları çok yakında burada yer alacak.</p></div>
+        }
+    </div>
+</section>
+
+<section class="section-space soft-bg">
+    <div class="site-container">
+        <div class="section-title"><h2>PROMOSYONLU ÜRÜNLER</h2><a class="section-link" asp-action="Kampanyalar">TÜMÜNÜ GÖR</a></div>
+        @if (featured.Count > 0)
+        {
+            <div class="row g-3 g-lg-4 product-grid" data-product-grid>
+                @foreach (var product in featured)
+                {
+                    <div class="col-6 col-md-4 col-xl-3" data-product-column data-reveal><partial name="_ProductCard" model="product" /></div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state"><i class="bi bi-droplet"></i><h3>Ürünler hazırlanıyor</h3><p>Yeni ürünler eklendiğinde burada otomatik olarak yayınlanacak.</p><a class="btn btn-enes" asp-action="Iletisim">BİLGİ AL</a></div>
+        }
+    </div>
+</section>
+
+<section class="section-space">
+    <div class="site-container">
+        <div class="section-title"><h2>ÖNE ÇIKAN MARKALAR</h2><a class="section-link" asp-action="Markalar">TÜM MARKALAR</a></div>
+        <div class="row g-3">
+            <div class="col-6 col-md-3 col-lg-2" data-reveal><a class="brand-card" href="/Home/Magaza?q=Goulds"><img src="~/enes-theme/images/site/499afc00a78b6c0d.png" alt="Goulds"><span>GOULDS</span></a></div>
+            <div class="col-6 col-md-3 col-lg-2" data-reveal><a class="brand-card" href="/Home/Magaza?q=Xylem"><img src="~/enes-theme/images/site/afe039e6a72cfa76.png" alt="Xylem"><span>XYLEM</span></a></div>
+            <div class="col-6 col-md-3 col-lg-2" data-reveal><a class="brand-card" href="/Home/Magaza?q=Flygt"><img src="~/enes-theme/images/site/cb40c1c7bc6fa76d.png" alt="Flygt"><span>FLYGT</span></a></div>
+            <div class="col-6 col-md-3 col-lg-2" data-reveal><a class="brand-card" href="/Home/Magaza?q=Ebara"><img src="~/enes-theme/images/site/528c73171cf07f31.png" alt="Ebara"><span>EBARA</span></a></div>
+            <div class="col-6 col-md-3 col-lg-2" data-reveal><a class="brand-card" href="/Home/Magaza?q=Sumak"><img src="~/enes-theme/images/site/e88a61ce569dfa5b.png" alt="Sumak"><span>SUMAK</span></a></div>
+            <div class="col-6 col-md-3 col-lg-2" data-reveal><a class="brand-card" href="/Home/Magaza?q=İmpo"><img src="~/enes-theme/images/site/bc6741fb251a188e.png" alt="İmpo"><span>İMPO</span></a></div>
+        </div>
+    </div>
+</section>
+
+<section class="solution-band">
+    <div class="site-container solution-band-grid">
+        <div data-reveal><span class="solution-kicker">POMPA SEÇİMİNDE UZMAN DESTEĞİ</span><h2>İhtiyacınıza uygun sistemi birlikte belirleyelim.</h2><p>Debi, basınç, kullanım alanı ve enerji verimliliği kriterlerini uzman ekibimizle değerlendirin.</p><a class="btn btn-light" asp-action="Iletisim">ÜCRETSİZ DANIŞIN <i class="bi bi-arrow-right"></i></a></div>
+        <div class="solution-stats" data-reveal><div><strong data-count-to="20">20</strong><span>Yıllık deneyim</span></div><div><strong data-count-to="1000">1000</strong><span>Ürün seçeneği</span></div><div><strong>7/24</strong><span>Kesintisiz sistemler</span></div></div>
+    </div>
+</section>
+
+<section class="section-space soft-bg">
+    <div class="site-container">
+        <div class="section-title"><h2>BLOGDAN SON YAZILAR</h2><a class="section-link" asp-action="Blog">TÜMÜNÜ GÖR</a></div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3" data-reveal><article class="blog-card"><a asp-action="BlogSingle"><img src="~/enes-theme/images/site/00eb93b43fe9c0ad.png" alt="Ebara Pompa"></a><div class="blog-card-body"><h3><a asp-action="BlogSingle">Ebara Pompa: Güçlü ve Verimli Çözümler</a></h3><p>Pompa sektörünün güvenilir markalarından Ebara'yı yakından tanıyın.</p></div></article></div>
+            <div class="col-md-6 col-lg-3" data-reveal><article class="blog-card"><a asp-action="BlogSingle"><img src="~/enes-theme/images/site/d1285840000d21a3.jpg" alt="Pompa verimliliği"></a><div class="blog-card-body"><h3><a asp-action="BlogSingle">Pompa Verimliliği Nasıl Artırılır?</a></h3><p>Enerji tasarrufu ve doğru pompa kullanımı için pratik öneriler.</p></div></article></div>
+            <div class="col-md-6 col-lg-3" data-reveal><article class="blog-card"><a asp-action="BlogSingle"><img src="~/enes-theme/images/site/7f2e1ef8c043cd72.jpg" alt="Sirkülasyon pompası"></a><div class="blog-card-body"><h3><a asp-action="BlogSingle">Sirkülasyon Pompası Nedir?</a></h3><p>Isıtma ve soğutma sistemlerinin vazgeçilmez bileşenini inceleyin.</p></div></article></div>
+            <div class="col-md-6 col-lg-3" data-reveal><article class="blog-card"><a asp-action="BlogSingle"><img src="~/enes-theme/images/site/88656cf756fa98d0.jpeg" alt="Foseptik drenaj pompası"></a><div class="blog-card-body"><h3><a asp-action="BlogSingle">Foseptik Drenaj Pompaları</a></h3><p>Atık su tahliyesinde kullanılan pompa tipleri ve seçim kriterleri.</p></div></article></div>
+        </div>
+    </div>
+</section>

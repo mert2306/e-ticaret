@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Blog";
+    var posts = new[] {
+        new[] { "Ebara Pompa: Türkiye Pazarındaki Güçlü Etkisi", "Pompa sektörünün güvenilir markalarından Ebara'nın çözümlerini yakından tanıyın.", "00eb93b43fe9c0ad.png" },
+        new[] { "Pompa Verimliliği Nasıl Artırılır?", "Enerji maliyetlerini azaltan doğru seçim ve bakım önerileri.", "d1285840000d21a3.jpg" },
+        new[] { "Sirkülasyon Pompası Nedir?", "Isıtma ve soğutma sistemlerinde doğru sirkülasyon pompası seçimi.", "7f2e1ef8c043cd72.jpg" },
+        new[] { "Foseptik Drenaj Pompaları", "Atık su tahliyesinde pompa tipleri ve temel seçim kriterleri.", "88656cf756fa98d0.jpeg" }
+    };
+}
+<section class="page-hero"><div class="site-container"><nav class="page-breadcrumb"><a href="/">Ana Sayfa</a><i class="bi bi-chevron-right"></i><span>Blog</span></nav><h1>Teknik Bilgi Merkezi</h1><p>Pompa seçimi, verimlilik, bakım ve su sistemleri hakkında uzman içerikleri.</p></div></section>
+<section class="section-space soft-bg"><div class="site-container"><div class="row g-4">@foreach (var post in posts) { <div class="col-md-6 col-lg-3" data-reveal><article class="blog-card"><a asp-action="BlogSingle"><img src="/enes-theme/images/site/@post[2]" alt="@post[0]"></a><div class="blog-card-body"><span class="blog-meta">TEKNİK REHBER</span><h2><a asp-action="BlogSingle">@post[0]</a></h2><p>@post[1]</p><a class="read-more" asp-action="BlogSingle">Devamını oku <i class="bi bi-arrow-right"></i></a></div></article></div> }</div></div></section>

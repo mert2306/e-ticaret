@@ -1,0 +1,8 @@
+@{
+    ViewData["Title"] = "Ödemeye Devam Et";
+}
+<section class="page-hero"><div class="site-container"><nav class="page-breadcrumb"><a href="/">Ana Sayfa</a><i class="bi bi-chevron-right"></i><a asp-controller="Sepet" asp-action="Index">Sepet</a><i class="bi bi-chevron-right"></i><span>Ödeme</span></nav><h1>Ödemeye Nasıl Devam Etmek İstersiniz?</h1><p>Hesabınızla giriş yapabilir veya misafir olarak siparişi tamamlayabilirsiniz.</p></div></section>
+<section class="section-space soft-bg"><div class="site-container checkout-choice-grid">
+    <div class="checkout-choice content-card" data-reveal><span><i class="bi bi-person-check"></i></span><h2>Hesabımla devam et</h2><p>Kayıtlı teslimat bilgilerinizi kullanın, siparişinizi hesabınızdan takip edin.</p><a class="btn btn-enes" asp-controller="Hesap" asp-action="Login" asp-route-returnUrl="/Odeme/Checkout">GİRİŞ YAP <i class="bi bi-arrow-right"></i></a><small>Hesabınız yok mu? <a asp-controller="Hesap" asp-action="Register">Üye olun</a></small></div>
+    <div class="checkout-choice content-card" data-reveal><span><i class="bi bi-lightning-charge"></i></span><h2>Misafir olarak devam et</h2><p>Üyelik oluşturmadan teslimat ve ödeme bilgilerinizi girerek sipariş verin.</p><a class="btn btn-outline-enes" asp-action="Checkout">MİSAFİR ALIŞVERİŞİ <i class="bi bi-arrow-right"></i></a><small>Sipariş bilgileri e-posta adresinize gönderilir.</small></div>
+</div></section>

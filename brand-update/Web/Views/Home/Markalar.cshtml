@@ -1,0 +1,20 @@
+@model IReadOnlyList<UrunMarka>
+@{
+    ViewData["Title"] = "Markalar";
+}
+<section class="page-hero"><div class="site-container"><nav class="page-breadcrumb"><a href="/">Ana Sayfa</a><i class="bi bi-chevron-right"></i><span>Markalar</span></nav><h1>Çözüm Ortaklarımız</h1><p>Dünyanın ve Türkiye'nin güvenilir pompa üreticilerini tek noktada keşfedin.</p></div></section>
+<section class="section-space"><div class="site-container">
+    @if (Model.Count > 0)
+    {
+        <div class="row g-3 g-lg-4 brand-directory">
+            @foreach (var brand in Model)
+            {
+                <div class="col-6 col-md-4 col-lg-3" data-reveal><a class="brand-card brand-card-large" asp-action="Magaza" asp-route-markaId="@brand.Id">@if (!string.IsNullOrWhiteSpace(brand.GorselUrl)) { <img src="@brand.GorselUrl" alt="@brand.Ad" loading="lazy"> } else { <div class="brand-image-placeholder"><i class="bi bi-copyright"></i></div> }<span>@brand.Ad.ToUpperInvariant()</span><small>@brand.Urunler.Count ürün · İncele <i class="bi bi-arrow-right"></i></small></a></div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state"><i class="bi bi-copyright"></i><h3>Markalar hazırlanıyor</h3><p>Marka kayıtları eklendiğinde bu sayfada otomatik olarak gösterilecek.</p></div>
+    }
+</div></section>

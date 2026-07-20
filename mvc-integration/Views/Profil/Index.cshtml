@@ -1,0 +1,12 @@
+@model Enes_eTicaret.Entities.DTOs.UserUpdateDto
+@{
+    ViewData["Title"] = "Profilim";
+}
+<section class="page-hero"><div class="site-container"><nav class="page-breadcrumb"><a href="/">Ana Sayfa</a><i class="bi bi-chevron-right"></i><span>Profilim</span></nav><h1>Hesabım</h1><p>Profil, teslimat ve sipariş bilgilerinizi tek noktadan yönetin.</p></div></section>
+<section class="section-space soft-bg"><div class="site-container account-layout">
+    <aside class="account-sidebar content-card" data-reveal><div class="account-user"><span>@Model.FirstName.FirstOrDefault()@Model.LastName.FirstOrDefault()</span><strong>@Model.FirstName @Model.LastName</strong><small>@Model.Email</small></div><nav><a class="active" asp-action="Index"><i class="bi bi-person"></i> Profilim</a><a asp-action="Edit"><i class="bi bi-pencil-square"></i> Bilgilerimi Düzenle</a><a asp-action="Siparislerim"><i class="bi bi-box-seam"></i> Siparişlerim</a><a asp-controller="IstekListesi" asp-action="Index"><i class="bi bi-heart"></i> Favorilerim</a></nav><form asp-action="Logout" method="post"><button type="submit"><i class="bi bi-box-arrow-right"></i> Çıkış Yap</button></form></aside>
+    <div class="account-content" data-reveal><div class="account-heading"><div><span class="content-kicker">HESAP ÖZETİ</span><h2>Merhaba, @Model.FirstName</h2></div><a class="btn btn-outline-enes" asp-action="Edit">DÜZENLE</a></div>
+        <div class="account-info-grid"><div><i class="bi bi-person"></i><span><small>Ad Soyad</small><strong>@Model.FirstName @Model.LastName</strong></span></div><div><i class="bi bi-envelope"></i><span><small>E-posta</small><strong>@Model.Email</strong></span></div><div><i class="bi bi-telephone"></i><span><small>Telefon</small><strong>@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Belirtilmedi" : Model.PhoneNumber)</strong></span></div><div><i class="bi bi-geo-alt"></i><span><small>Şehir</small><strong>@(string.IsNullOrWhiteSpace(Model.City) ? "Belirtilmedi" : Model.City)</strong></span></div><div class="full"><i class="bi bi-house-door"></i><span><small>Teslimat adresi</small><strong>@(string.IsNullOrWhiteSpace(Model.Address) ? "Henüz adres eklenmedi." : Model.Address)</strong></span></div></div>
+        <div class="account-order-cta"><div><i class="bi bi-box-seam"></i><span><strong>Siparişlerinizi takip edin</strong><small>Geçmiş ve devam eden siparişlerinizi görüntüleyin.</small></span></div><a asp-action="Siparislerim">SİPARİŞLERİME GİT <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+</div></section>

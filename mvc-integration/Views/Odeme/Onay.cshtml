@@ -1,0 +1,7 @@
+@using System.Globalization
+@model Order
+@{
+    ViewData["Title"] = "Siparişiniz Alındı";
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+}
+<section class="section-space order-success-page"><div class="site-container"><div class="order-success content-card" data-reveal><span class="success-check"><i class="bi bi-check-lg"></i></span><span class="content-kicker">SİPARİŞİNİZ ALINDI</span><h1>Teşekkür ederiz, @Model.FirstName!</h1><p>Siparişiniz başarıyla oluşturuldu. Hazırlık ve gönderim bilgileri <strong>@Model.Email</strong> adresine iletilecektir.</p><div class="order-number"><small>Sipariş numaranız</small><strong>@Model.OrderNumber</strong></div><div class="order-success-grid"><div><i class="bi bi-credit-card"></i><span><small>Toplam tutar</small><strong>@Model.TotalAmount.ToString("N2", culture) TL</strong></span></div><div><i class="bi bi-geo-alt"></i><span><small>Teslimat şehri</small><strong>@Model.City</strong></span></div><div><i class="bi bi-clock-history"></i><span><small>Durum</small><strong>Hazırlanıyor</strong></span></div></div><div class="status-actions">@if (User.Identity?.IsAuthenticated == true) { <a class="btn btn-enes" asp-controller="Profil" asp-action="Siparislerim">SİPARİŞLERİM</a> }<a class="btn btn-outline-enes" asp-controller="Home" asp-action="Magaza">ALIŞVERİŞE DEVAM ET</a></div></div></div></section>

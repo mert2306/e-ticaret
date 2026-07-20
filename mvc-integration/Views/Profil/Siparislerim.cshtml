@@ -1,0 +1,17 @@
+@using System.Globalization
+@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "Siparişlerim";
+    var orders = Model?.ToList() ?? [];
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+    string StatusText(OrderStatus status) => status switch { OrderStatus.Pending => "Sipariş alındı", OrderStatus.Processing => "Hazırlanıyor", OrderStatus.Shipped => "Kargoda", OrderStatus.Delivered => "Teslim edildi", OrderStatus.Cancelled => "İptal edildi", _ => status.ToString() };
+    string StatusClass(OrderStatus status) => status switch { OrderStatus.Pending => "pending", OrderStatus.Processing => "processing", OrderStatus.Shipped => "shipped", OrderStatus.Delivered => "delivered", OrderStatus.Cancelled => "cancelled", _ => "" };
+}
+<section class="page-hero"><div class="site-container"><nav class="page-breadcrumb"><a href="/">Ana Sayfa</a><i class="bi bi-chevron-right"></i><a asp-action="Index">Profilim</a><i class="bi bi-chevron-right"></i><span>Siparişlerim</span></nav><h1>Siparişlerim</h1><p>Geçmiş ve devam eden siparişlerinizin durumunu görüntüleyin.</p></div></section>
+<section class="section-space soft-bg"><div class="site-container account-layout">
+    <aside class="account-sidebar content-card"><nav><a asp-action="Index"><i class="bi bi-person"></i> Profilim</a><a asp-action="Edit"><i class="bi bi-pencil-square"></i> Bilgilerimi Düzenle</a><a class="active" asp-action="Siparislerim"><i class="bi bi-box-seam"></i> Siparişlerim</a><a asp-controller="IstekListesi" asp-action="Index"><i class="bi bi-heart"></i> Favorilerim</a></nav><form asp-action="Logout" method="post"><button type="submit"><i class="bi bi-box-arrow-right"></i> Çıkış Yap</button></form></aside>
+    <div class="account-content"><div class="account-heading"><div><span class="content-kicker">SİPARİŞ GEÇMİŞİ</span><h2>@orders.Count sipariş</h2></div><a class="btn btn-outline-enes" asp-controller="Home" asp-action="Magaza">ALIŞVERİŞE DEVAM ET</a></div>
+        @if (orders.Count == 0) { <div class="empty-state"><i class="bi bi-box-seam"></i><h3>Henüz siparişiniz bulunmuyor</h3><p>İhtiyacınız olan pompa ve hidrofor ürünlerini keşfedin.</p><a class="btn btn-enes" asp-controller="Home" asp-action="Magaza">ÜRÜNLERİ İNCELE</a></div> }
+        else { <div class="order-list">@foreach (var order in orders) { <article class="order-card"><div class="order-card-head"><span><small>Sipariş numarası</small><strong>@order.OrderNumber</strong></span><span><small>Sipariş tarihi</small><strong>@order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</strong></span><span class="order-status @StatusClass(order.Status)"><i class="bi bi-circle-fill"></i>@StatusText(order.Status)</span></div><div class="order-card-body"><span><small>Toplam tutar</small><strong>@order.TotalAmount.ToString("N2", culture) TL</strong></span><span><small>Kargo takip numarası</small><strong>@(string.IsNullOrWhiteSpace(order.TrackingNumber) ? "Henüz atanmadı" : order.TrackingNumber)</strong></span><span><small>Teslimat</small><strong>@order.City</strong></span></div></article> }</div> }
+    </div>
+</div></section>

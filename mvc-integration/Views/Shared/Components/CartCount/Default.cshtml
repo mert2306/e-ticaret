@@ -1,0 +1,2 @@
+@model int
+<span class="cart-count js-cart-count @(Model <= 0 ? "is-empty" : "")" aria-label="Sepetteki ürün sayısı: @Model">@Model</span>

@@ -1,0 +1,5 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Bir Hata Oluştu";
+}
+<section class="section-space soft-bg"><div class="site-container"><div class="status-card content-card"><span class="status-icon error"><i class="bi bi-exclamation-triangle"></i></span><span class="content-kicker">BEKLENMEYEN DURUM</span><h1>İşlem tamamlanamadı</h1><p>Lütfen bir süre sonra tekrar deneyin. Sorun devam ederse teknik ekibimize ulaşın.</p>@if (Model.ShowRequestId) { <p><small>İstek kodu: <strong>@Model.RequestId</strong></small></p> }<div class="status-actions"><a class="btn btn-enes" href="/">ANA SAYFAYA DÖN</a><a class="btn btn-outline-enes" asp-controller="Home" asp-action="Iletisim">DESTEK AL</a></div></div></div></section>

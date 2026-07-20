@@ -1,0 +1,48 @@
+@using System.Globalization
+@model Sepet
+@{
+    ViewData["Title"] = "Sepetim";
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+    var items = Model?.SepetItemleri?.ToList() ?? [];
+    var subtotal = items.Sum(item => item.Urun.Fiyat * item.Miktar);
+}
+<section class="page-hero"><div class="site-container"><nav class="page-breadcrumb"><a href="/">Ana Sayfa</a><i class="bi bi-chevron-right"></i><span>Sepetim</span></nav><h1>Alışveriş Sepetim</h1><p>@(items.Count > 0 ? $"Sepetinizde {items.Sum(i => i.Miktar)} ürün bulunuyor." : "Sepetiniz şu anda boş.")</p></div></section>
+<section class="section-space cart-page">
+    <div class="site-container">
+        @if (items.Count > 0)
+        {
+            <div class="cart-layout">
+                <div class="content-card" data-reveal>
+                    <div class="cart-heading"><h2>SEPET ÜRÜNLERİ</h2><a asp-controller="Home" asp-action="Magaza"><i class="bi bi-arrow-left"></i> Alışverişe devam et</a></div>
+                    <div data-cart-list>
+                        @foreach (var item in items)
+                        {
+                            var image = item.Urun.Gorseller?.FirstOrDefault(g => g.IsMainImage) ?? item.Urun.Gorseller?.FirstOrDefault();
+                            <article class="cart-line" data-cart-item="@item.Id" data-cart-price="@item.Urun.Fiyat.ToString(CultureInfo.InvariantCulture)">
+                                <a asp-controller="Home" asp-action="Urun" asp-route-slug="@item.Urun.Slug"><img src="@(image?.GorselUrl ?? "/enes-theme/images/products/city-pumps-ip500-thumb.jpeg")" alt="@item.Urun.Ad"></a>
+                                <div class="cart-product-copy"><span>@(item.Urun.UrunKategori?.Ad ?? "Pompa sistemleri")</span><h3><a asp-controller="Home" asp-action="Urun" asp-route-slug="@item.Urun.Slug">@item.Urun.Ad</a></h3><small class="@(item.Urun.StokMiktari > 0 ? "text-success" : "text-danger")">@(item.Urun.StokMiktari > 0 ? "Stokta" : "Stokta yok")</small></div>
+                                <strong class="cart-price">@item.Urun.Fiyat.ToString("N2", culture) TL</strong>
+                                <div class="cart-qty"><button type="button" data-cart-quantity-change="-1" aria-label="Azalt"><i class="bi bi-dash"></i></button><input id="cart-qty-@item.Id" value="@item.Miktar" min="1" max="@Math.Max(1, item.Urun.StokMiktari)" inputmode="numeric" data-cart-quantity><button type="button" data-cart-quantity-change="1" aria-label="Artır"><i class="bi bi-plus"></i></button></div>
+                                <strong class="cart-line-total" data-line-total>@((item.Urun.Fiyat * item.Miktar).ToString("N2", culture)) TL</strong>
+                                <button class="cart-remove" type="button" data-cart-remove="@item.Id" aria-label="Sepetten kaldır"><i class="bi bi-trash3"></i></button>
+                            </article>
+                        }
+                    </div>
+                </div>
+                <aside class="cart-summary content-card" data-reveal>
+                    <h2>SİPARİŞ ÖZETİ</h2>
+                    <div class="summary-line"><span>Ara toplam</span><strong data-cart-subtotal>@subtotal.ToString("N2", culture) TL</strong></div>
+                    <div class="summary-line"><span>Kargo</span><strong class="text-success">Ücretsiz</strong></div>
+                    <div class="summary-total"><span><b>Genel toplam</b><small>KDV dahil</small></span><strong data-cart-total>@subtotal.ToString("N2", culture) TL</strong></div>
+                    <a class="btn btn-enes w-100 py-3" asp-controller="Odeme" asp-action="Basla">SİPARİŞİ TAMAMLA <i class="bi bi-arrow-right"></i></a>
+                    <p class="secure-note"><i class="bi bi-lock-fill"></i> Güvenli ödeme adımına yönlendirileceksiniz.</p>
+                    <div class="summary-support"><i class="bi bi-headset"></i><span><small>Yardıma mı ihtiyacınız var?</small><a asp-controller="Home" asp-action="Iletisim">Uzmanımıza danışın</a></span></div>
+                </aside>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state content-card" data-reveal><i class="bi bi-cart3"></i><h2>Sepetiniz henüz boş</h2><p>Hidrofor, pompa ve su sistemleri ürünlerini keşfederek alışverişe başlayın.</p><div><a class="btn btn-enes" asp-controller="Home" asp-action="Magaza">ÜRÜNLERİ KEŞFET</a><a class="btn btn-outline-enes" asp-controller="IstekListesi" asp-action="Index">FAVORİLERİM</a></div></div>
+        }
+    </div>
+</section>

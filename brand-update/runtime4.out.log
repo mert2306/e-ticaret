@@ -1,0 +1,220 @@
+C:\Users\mertc\Desktop\Enes Teknik\Enes_eTicaret\Enes_eTicaret.Web\Properties\launchSettings.json içindeki başlatma ayarları kullanılıyor...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (58ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @__normalizedName_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @__normalizedName_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[Address], [a].[BankAccountHolder], [a].[BankIBAN], [a].[BankName], [a].[City], [a].[CompanyAddress], [a].[CompanyEmail], [a].[CompanyLogoUrl], [a].[CompanyName], [a].[CompanyOwner], [a].[CompanyPhone], [a].[ConcurrencyStamp], [a].[CreatedAt], [a].[Email], [a].[EmailConfirmed], [a].[FirstName], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TaxNumber], [a].[TaxOffice], [a].[TwoFactorEnabled], [a].[UserName]
+      FROM [AspNetUsers] AS [a]
+      WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5181
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\mertc\Desktop\Enes Teknik\Enes_eTicaret\Enes_eTicaret.Web
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (27ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [m].[Id], [m].[Aciklama], [m].[Ad], [m].[CreatedAt], [m].[GorselUrl], [m].[IsActive], [m].[IsDeleted], [m].[IsFeatured], [m].[Sira], [m].[Slug], [m].[UpdatedAt], [u0].[Id], [u0].[Aciklama], [u0].[Ad], [u0].[CreatedAt], [u0].[Fiyat], [u0].[IsActive], [u0].[IsCatalogOnly], [u0].[IsDeleted], [u0].[IsFeatured], [u0].[KisaAciklama], [u0].[Marka], [u0].[MetaAciklama], [u0].[MetaAnahtarKelimeler], [u0].[OlusturanKullaniciId], [u0].[SeoBaslik], [u0].[Sira], [u0].[Slug], [u0].[StokMiktari], [u0].[UpdatedAt], [u0].[UrunKategoriId], [u0].[UrunMarkaId]
+      FROM [Markalar] AS [m]
+      LEFT JOIN (
+          SELECT [u].[Id], [u].[Aciklama], [u].[Ad], [u].[CreatedAt], [u].[Fiyat], [u].[IsActive], [u].[IsCatalogOnly], [u].[IsDeleted], [u].[IsFeatured], [u].[KisaAciklama], [u].[Marka], [u].[MetaAciklama], [u].[MetaAnahtarKelimeler], [u].[OlusturanKullaniciId], [u].[SeoBaslik], [u].[Sira], [u].[Slug], [u].[StokMiktari], [u].[UpdatedAt], [u].[UrunKategoriId], [u].[UrunMarkaId]
+          FROM [Urunler] AS [u]
+          WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[IsActive] = CAST(1 AS bit)
+      ) AS [u0] ON [m].[Id] = [u0].[UrunMarkaId]
+      WHERE [m].[IsDeleted] = CAST(0 AS bit) AND [m].[IsActive] = CAST(1 AS bit)
+      ORDER BY [m].[IsFeatured] DESC, [m].[Sira], [m].[Ad], [m].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [u].[Id], [u].[Aciklama], [u].[Ad], [u].[CreatedAt], [u].[ImageUrl], [u].[IsActive], [u].[IsDeleted], [u].[OlusturanKullaniciId], [u].[Sira], [u].[Slug], [u].[UpdatedAt], [u].[UstKategoriId], [u1].[Id], [u1].[Aciklama], [u1].[Ad], [u1].[CreatedAt], [u1].[ImageUrl], [u1].[IsActive], [u1].[IsDeleted], [u1].[OlusturanKullaniciId], [u1].[Sira], [u1].[Slug], [u1].[UpdatedAt], [u1].[UstKategoriId]
+      FROM [UrunKategorileri] AS [u]
+      LEFT JOIN (
+          SELECT [u0].[Id], [u0].[Aciklama], [u0].[Ad], [u0].[CreatedAt], [u0].[ImageUrl], [u0].[IsActive], [u0].[IsDeleted], [u0].[OlusturanKullaniciId], [u0].[Sira], [u0].[Slug], [u0].[UpdatedAt], [u0].[UstKategoriId]
+          FROM [UrunKategorileri] AS [u0]
+          WHERE [u0].[IsDeleted] = CAST(0 AS bit) AND [u0].[IsActive] = CAST(1 AS bit)
+      ) AS [u1] ON [u].[Id] = [u1].[UstKategoriId]
+      WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[IsActive] = CAST(1 AS bit)
+      ORDER BY [u].[Sira], [u].[Ad], [u].[Id]
+warn: Microsoft.EntityFrameworkCore.Query[20504]
+      Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (22ms) [Parameters=[@__sessionId_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [s1].[Id], [s1].[AppUserId], [s1].[CreatedAt], [s1].[IsDeleted], [s1].[SessionId], [s1].[UpdatedAt], [s2].[Id], [s2].[CreatedAt], [s2].[IsDeleted], [s2].[Miktar], [s2].[SepetId], [s2].[UpdatedAt], [s2].[UrunId], [s2].[Id0], [s2].[Aciklama], [s2].[Ad], [s2].[CreatedAt0], [s2].[Fiyat], [s2].[IsActive], [s2].[IsCatalogOnly], [s2].[IsDeleted0], [s2].[IsFeatured], [s2].[KisaAciklama], [s2].[Marka], [s2].[MetaAciklama], [s2].[MetaAnahtarKelimeler], [s2].[OlusturanKullaniciId], [s2].[SeoBaslik], [s2].[Sira], [s2].[Slug], [s2].[StokMiktari], [s2].[UpdatedAt0], [s2].[UrunKategoriId], [s2].[UrunMarkaId], [s2].[Id1], [s2].[AltMetin], [s2].[CreatedAt1], [s2].[GorselUrl], [s2].[IsDeleted1], [s2].[IsMainImage], [s2].[Sira0], [s2].[UpdatedAt1], [s2].[UrunId0]
+      FROM (
+          SELECT TOP(1) [s].[Id], [s].[AppUserId], [s].[CreatedAt], [s].[IsDeleted], [s].[SessionId], [s].[UpdatedAt]
+          FROM [Sepetler] AS [s]
+          WHERE [s].[SessionId] = @__sessionId_0 AND [s].[AppUserId] IS NULL
+      ) AS [s1]
+      LEFT JOIN (
+          SELECT [s0].[Id], [s0].[CreatedAt], [s0].[IsDeleted], [s0].[Miktar], [s0].[SepetId], [s0].[UpdatedAt], [s0].[UrunId], [u].[Id] AS [Id0], [u].[Aciklama], [u].[Ad], [u].[CreatedAt] AS [CreatedAt0], [u].[Fiyat], [u].[IsActive], [u].[IsCatalogOnly], [u].[IsDeleted] AS [IsDeleted0], [u].[IsFeatured], [u].[KisaAciklama], [u].[Marka], [u].[MetaAciklama], [u].[MetaAnahtarKelimeler], [u].[OlusturanKullaniciId], [u].[SeoBaslik], [u].[Sira], [u].[Slug], [u].[StokMiktari], [u].[UpdatedAt] AS [UpdatedAt0], [u].[UrunKategoriId], [u].[UrunMarkaId], [u0].[Id] AS [Id1], [u0].[AltMetin], [u0].[CreatedAt] AS [CreatedAt1], [u0].[GorselUrl], [u0].[IsDeleted] AS [IsDeleted1], [u0].[IsMainImage], [u0].[Sira] AS [Sira0], [u0].[UpdatedAt] AS [UpdatedAt1], [u0].[UrunId] AS [UrunId0]
+          FROM [SepetItemleri] AS [s0]
+          INNER JOIN [Urunler] AS [u] ON [s0].[UrunId] = [u].[Id]
+          LEFT JOIN [UrunGorselleri] AS [u0] ON [u].[Id] = [u0].[UrunId]
+      ) AS [s2] ON [s1].[Id] = [s2].[SepetId]
+      ORDER BY [s1].[Id], [s2].[Id], [s2].[Id0]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Sepetler] ([AppUserId], [CreatedAt], [IsDeleted], [SessionId], [UpdatedAt])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [s1].[Id], [s1].[AppUserId], [s1].[CreatedAt], [s1].[IsDeleted], [s1].[SessionId], [s1].[UpdatedAt], [s2].[Id], [s2].[CreatedAt], [s2].[IsDeleted], [s2].[Miktar], [s2].[SepetId], [s2].[UpdatedAt], [s2].[UrunId], [s2].[Id0], [s2].[Aciklama], [s2].[Ad], [s2].[CreatedAt0], [s2].[Fiyat], [s2].[IsActive], [s2].[IsCatalogOnly], [s2].[IsDeleted0], [s2].[IsFeatured], [s2].[KisaAciklama], [s2].[Marka], [s2].[MetaAciklama], [s2].[MetaAnahtarKelimeler], [s2].[OlusturanKullaniciId], [s2].[SeoBaslik], [s2].[Sira], [s2].[Slug], [s2].[StokMiktari], [s2].[UpdatedAt0], [s2].[UrunKategoriId], [s2].[UrunMarkaId], [s2].[Id1], [s2].[AltMetin], [s2].[CreatedAt1], [s2].[GorselUrl], [s2].[IsDeleted1], [s2].[IsMainImage], [s2].[Sira0], [s2].[UpdatedAt1], [s2].[UrunId0]
+      FROM (
+          SELECT TOP(1) [s].[Id], [s].[AppUserId], [s].[CreatedAt], [s].[IsDeleted], [s].[SessionId], [s].[UpdatedAt]
+          FROM [Sepetler] AS [s]
+          WHERE [s].[SessionId] = @__sessionId_0 AND [s].[AppUserId] IS NULL
+      ) AS [s1]
+      LEFT JOIN (
+          SELECT [s0].[Id], [s0].[CreatedAt], [s0].[IsDeleted], [s0].[Miktar], [s0].[SepetId], [s0].[UpdatedAt], [s0].[UrunId], [u].[Id] AS [Id0], [u].[Aciklama], [u].[Ad], [u].[CreatedAt] AS [CreatedAt0], [u].[Fiyat], [u].[IsActive], [u].[IsCatalogOnly], [u].[IsDeleted] AS [IsDeleted0], [u].[IsFeatured], [u].[KisaAciklama], [u].[Marka], [u].[MetaAciklama], [u].[MetaAnahtarKelimeler], [u].[OlusturanKullaniciId], [u].[SeoBaslik], [u].[Sira], [u].[Slug], [u].[StokMiktari], [u].[UpdatedAt] AS [UpdatedAt0], [u].[UrunKategoriId], [u].[UrunMarkaId], [u0].[Id] AS [Id1], [u0].[AltMetin], [u0].[CreatedAt] AS [CreatedAt1], [u0].[GorselUrl], [u0].[IsDeleted] AS [IsDeleted1], [u0].[IsMainImage], [u0].[Sira] AS [Sira0], [u0].[UpdatedAt] AS [UpdatedAt1], [u0].[UrunId] AS [UrunId0]
+          FROM [SepetItemleri] AS [s0]
+          INNER JOIN [Urunler] AS [u] ON [s0].[UrunId] = [u].[Id]
+          LEFT JOIN [UrunGorselleri] AS [u0] ON [u].[Id] = [u0].[UrunId]
+      ) AS [s2] ON [s1].[Id] = [s2].[SepetId]
+      ORDER BY [s1].[Id], [s2].[Id], [s2].[Id0]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Sepetler] ([AppUserId], [CreatedAt], [IsDeleted], [SessionId], [UpdatedAt])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [s1].[Id], [s1].[AppUserId], [s1].[CreatedAt], [s1].[IsDeleted], [s1].[SessionId], [s1].[UpdatedAt], [s2].[Id], [s2].[CreatedAt], [s2].[IsDeleted], [s2].[Miktar], [s2].[SepetId], [s2].[UpdatedAt], [s2].[UrunId], [s2].[Id0], [s2].[Aciklama], [s2].[Ad], [s2].[CreatedAt0], [s2].[Fiyat], [s2].[IsActive], [s2].[IsCatalogOnly], [s2].[IsDeleted0], [s2].[IsFeatured], [s2].[KisaAciklama], [s2].[Marka], [s2].[MetaAciklama], [s2].[MetaAnahtarKelimeler], [s2].[OlusturanKullaniciId], [s2].[SeoBaslik], [s2].[Sira], [s2].[Slug], [s2].[StokMiktari], [s2].[UpdatedAt0], [s2].[UrunKategoriId], [s2].[UrunMarkaId], [s2].[Id1], [s2].[AltMetin], [s2].[CreatedAt1], [s2].[GorselUrl], [s2].[IsDeleted1], [s2].[IsMainImage], [s2].[Sira0], [s2].[UpdatedAt1], [s2].[UrunId0]
+      FROM (
+          SELECT TOP(1) [s].[Id], [s].[AppUserId], [s].[CreatedAt], [s].[IsDeleted], [s].[SessionId], [s].[UpdatedAt]
+          FROM [Sepetler] AS [s]
+          WHERE [s].[SessionId] = @__sessionId_0 AND [s].[AppUserId] IS NULL
+      ) AS [s1]
+      LEFT JOIN (
+          SELECT [s0].[Id], [s0].[CreatedAt], [s0].[IsDeleted], [s0].[Miktar], [s0].[SepetId], [s0].[UpdatedAt], [s0].[UrunId], [u].[Id] AS [Id0], [u].[Aciklama], [u].[Ad], [u].[CreatedAt] AS [CreatedAt0], [u].[Fiyat], [u].[IsActive], [u].[IsCatalogOnly], [u].[IsDeleted] AS [IsDeleted0], [u].[IsFeatured], [u].[KisaAciklama], [u].[Marka], [u].[MetaAciklama], [u].[MetaAnahtarKelimeler], [u].[OlusturanKullaniciId], [u].[SeoBaslik], [u].[Sira], [u].[Slug], [u].[StokMiktari], [u].[UpdatedAt] AS [UpdatedAt0], [u].[UrunKategoriId], [u].[UrunMarkaId], [u0].[Id] AS [Id1], [u0].[AltMetin], [u0].[CreatedAt] AS [CreatedAt1], [u0].[GorselUrl], [u0].[IsDeleted] AS [IsDeleted1], [u0].[IsMainImage], [u0].[Sira] AS [Sira0], [u0].[UpdatedAt] AS [UpdatedAt1], [u0].[UrunId] AS [UrunId0]
+          FROM [SepetItemleri] AS [s0]
+          INNER JOIN [Urunler] AS [u] ON [s0].[UrunId] = [u].[Id]
+          LEFT JOIN [UrunGorselleri] AS [u0] ON [u].[Id] = [u0].[UrunId]
+      ) AS [s2] ON [s1].[Id] = [s2].[SepetId]
+      ORDER BY [s1].[Id], [s2].[Id], [s2].[Id0]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Sepetler] ([AppUserId], [CreatedAt], [IsDeleted], [SessionId], [UpdatedAt])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [u].[Id], [u].[Aciklama], [u].[Ad], [u].[CreatedAt], [u].[Fiyat], [u].[IsActive], [u].[IsCatalogOnly], [u].[IsDeleted], [u].[IsFeatured], [u].[KisaAciklama], [u].[Marka], [u].[MetaAciklama], [u].[MetaAnahtarKelimeler], [u].[OlusturanKullaniciId], [u].[SeoBaslik], [u].[Sira], [u].[Slug], [u].[StokMiktari], [u].[UpdatedAt], [u].[UrunKategoriId], [u].[UrunMarkaId], [u0].[Id], [u0].[Aciklama], [u0].[Ad], [u0].[CreatedAt], [u0].[ImageUrl], [u0].[IsActive], [u0].[IsDeleted], [u0].[OlusturanKullaniciId], [u0].[Sira], [u0].[Slug], [u0].[UpdatedAt], [u0].[UstKategoriId], [m].[Id], [m].[Aciklama], [m].[Ad], [m].[CreatedAt], [m].[GorselUrl], [m].[IsActive], [m].[IsDeleted], [m].[IsFeatured], [m].[Sira], [m].[Slug], [m].[UpdatedAt], [a].[Id], [a].[AccessFailedCount], [a].[Address], [a].[BankAccountHolder], [a].[BankIBAN], [a].[BankName], [a].[City], [a].[CompanyAddress], [a].[CompanyEmail], [a].[CompanyLogoUrl], [a].[CompanyName], [a].[CompanyOwner], [a].[CompanyPhone], [a].[ConcurrencyStamp], [a].[CreatedAt], [a].[Email], [a].[EmailConfirmed], [a].[FirstName], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TaxNumber], [a].[TaxOffice], [a].[TwoFactorEnabled], [a].[UserName]
+      FROM [Urunler] AS [u]
+      INNER JOIN [UrunKategorileri] AS [u0] ON [u].[UrunKategoriId] = [u0].[Id]
+      LEFT JOIN [Markalar] AS [m] ON [u].[UrunMarkaId] = [m].[Id]
+      LEFT JOIN [AspNetUsers] AS [a] ON [u].[OlusturanKullaniciId] = [a].[Id]
+      WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[IsActive] = CAST(1 AS bit) AND [u].[IsCatalogOnly] = CAST(0 AS bit) AND [u0].[IsActive] = CAST(1 AS bit) AND [u0].[IsDeleted] = CAST(0 AS bit)
+      ORDER BY [u].[IsFeatured] DESC, [u].[Sira], [u].[CreatedAt] DESC, [u].[Id], [u0].[Id], [m].[Id], [a].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [s].[Id], [s].[AppUserId], [s].[CreatedAt], [s].[IsApproved], [s].[IsDeleted], [s].[Puan], [s].[UpdatedAt], [s].[UrunId], [s].[YorumMetni], [s].[Id0], [s].[AccessFailedCount], [s].[Address], [s].[BankAccountHolder], [s].[BankIBAN], [s].[BankName], [s].[City], [s].[CompanyAddress], [s].[CompanyEmail], [s].[CompanyLogoUrl], [s].[CompanyName], [s].[CompanyOwner], [s].[CompanyPhone], [s].[ConcurrencyStamp], [s].[CreatedAt0], [s].[Email], [s].[EmailConfirmed], [s].[FirstName], [s].[LastName], [s].[LockoutEnabled], [s].[LockoutEnd], [s].[NormalizedEmail], [s].[NormalizedUserName], [s].[PasswordHash], [s].[PhoneNumber], [s].[PhoneNumberConfirmed], [s].[SecurityStamp], [s].[TaxNumber], [s].[TaxOffice], [s].[TwoFactorEnabled], [s].[UserName], [u].[Id], [u0].[Id], [m].[Id], [a].[Id]
+      FROM [Urunler] AS [u]
+      INNER JOIN [UrunKategorileri] AS [u0] ON [u].[UrunKategoriId] = [u0].[Id]
+      LEFT JOIN [Markalar] AS [m] ON [u].[UrunMarkaId] = [m].[Id]
+      LEFT JOIN [AspNetUsers] AS [a] ON [u].[OlusturanKullaniciId] = [a].[Id]
+      INNER JOIN (
+          SELECT [u1].[Id], [u1].[AppUserId], [u1].[CreatedAt], [u1].[IsApproved], [u1].[IsDeleted], [u1].[Puan], [u1].[UpdatedAt], [u1].[UrunId], [u1].[YorumMetni], [a0].[Id] AS [Id0], [a0].[AccessFailedCount], [a0].[Address], [a0].[BankAccountHolder], [a0].[BankIBAN], [a0].[BankName], [a0].[City], [a0].[CompanyAddress], [a0].[CompanyEmail], [a0].[CompanyLogoUrl], [a0].[CompanyName], [a0].[CompanyOwner], [a0].[CompanyPhone], [a0].[ConcurrencyStamp], [a0].[CreatedAt] AS [CreatedAt0], [a0].[Email], [a0].[EmailConfirmed], [a0].[FirstName], [a0].[LastName], [a0].[LockoutEnabled], [a0].[LockoutEnd], [a0].[NormalizedEmail], [a0].[NormalizedUserName], [a0].[PasswordHash], [a0].[PhoneNumber], [a0].[PhoneNumberConfirmed], [a0].[SecurityStamp], [a0].[TaxNumber], [a0].[TaxOffice], [a0].[TwoFactorEnabled], [a0].[UserName]
+          FROM [UrunYorumlari] AS [u1]
+          INNER JOIN [AspNetUsers] AS [a0] ON [u1].[AppUserId] = [a0].[Id]
+          WHERE [u1].[IsApproved] = CAST(1 AS bit)
+      ) AS [s] ON [u].[Id] = [s].[UrunId]
+      WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[IsActive] = CAST(1 AS bit) AND [u].[IsCatalogOnly] = CAST(0 AS bit) AND [u0].[IsActive] = CAST(1 AS bit) AND [u0].[IsDeleted] = CAST(0 AS bit)
+      ORDER BY [u].[IsFeatured] DESC, [u].[Sira], [u].[CreatedAt] DESC, [u].[Id], [u0].[Id], [m].[Id], [a].[Id], [s].[CreatedAt] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [u3].[Id], [u3].[AltMetin], [u3].[CreatedAt], [u3].[GorselUrl], [u3].[IsDeleted], [u3].[IsMainImage], [u3].[Sira], [u3].[UpdatedAt], [u3].[UrunId], [u].[Id], [u0].[Id], [m].[Id], [a].[Id]
+      FROM [Urunler] AS [u]
+      INNER JOIN [UrunKategorileri] AS [u0] ON [u].[UrunKategoriId] = [u0].[Id]
+      LEFT JOIN [Markalar] AS [m] ON [u].[UrunMarkaId] = [m].[Id]
+      LEFT JOIN [AspNetUsers] AS [a] ON [u].[OlusturanKullaniciId] = [a].[Id]
+      INNER JOIN (
+          SELECT [u2].[Id], [u2].[AltMetin], [u2].[CreatedAt], [u2].[GorselUrl], [u2].[IsDeleted], [u2].[IsMainImage], [u2].[Sira], [u2].[UpdatedAt], [u2].[UrunId]
+          FROM [UrunGorselleri] AS [u2]
+          WHERE [u2].[IsDeleted] = CAST(0 AS bit)
+      ) AS [u3] ON [u].[Id] = [u3].[UrunId]
+      WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[IsActive] = CAST(1 AS bit) AND [u].[IsCatalogOnly] = CAST(0 AS bit) AND [u0].[IsActive] = CAST(1 AS bit) AND [u0].[IsDeleted] = CAST(0 AS bit)
+      ORDER BY [u].[IsFeatured] DESC, [u].[Sira], [u].[CreatedAt] DESC, [u].[Id], [u0].[Id], [m].[Id], [a].[Id], [u3].[IsMainImage] DESC, [u3].[Sira]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [s1].[Id], [s1].[AppUserId], [s1].[CreatedAt], [s1].[IsDeleted], [s1].[SessionId], [s1].[UpdatedAt], [s2].[Id], [s2].[CreatedAt], [s2].[IsDeleted], [s2].[Miktar], [s2].[SepetId], [s2].[UpdatedAt], [s2].[UrunId], [s2].[Id0], [s2].[Aciklama], [s2].[Ad], [s2].[CreatedAt0], [s2].[Fiyat], [s2].[IsActive], [s2].[IsCatalogOnly], [s2].[IsDeleted0], [s2].[IsFeatured], [s2].[KisaAciklama], [s2].[Marka], [s2].[MetaAciklama], [s2].[MetaAnahtarKelimeler], [s2].[OlusturanKullaniciId], [s2].[SeoBaslik], [s2].[Sira], [s2].[Slug], [s2].[StokMiktari], [s2].[UpdatedAt0], [s2].[UrunKategoriId], [s2].[UrunMarkaId], [s2].[Id1], [s2].[AltMetin], [s2].[CreatedAt1], [s2].[GorselUrl], [s2].[IsDeleted1], [s2].[IsMainImage], [s2].[Sira0], [s2].[UpdatedAt1], [s2].[UrunId0]
+      FROM (
+          SELECT TOP(1) [s].[Id], [s].[AppUserId], [s].[CreatedAt], [s].[IsDeleted], [s].[SessionId], [s].[UpdatedAt]
+          FROM [Sepetler] AS [s]
+          WHERE [s].[SessionId] = @__sessionId_0 AND [s].[AppUserId] IS NULL
+      ) AS [s1]
+      LEFT JOIN (
+          SELECT [s0].[Id], [s0].[CreatedAt], [s0].[IsDeleted], [s0].[Miktar], [s0].[SepetId], [s0].[UpdatedAt], [s0].[UrunId], [u].[Id] AS [Id0], [u].[Aciklama], [u].[Ad], [u].[CreatedAt] AS [CreatedAt0], [u].[Fiyat], [u].[IsActive], [u].[IsCatalogOnly], [u].[IsDeleted] AS [IsDeleted0], [u].[IsFeatured], [u].[KisaAciklama], [u].[Marka], [u].[MetaAciklama], [u].[MetaAnahtarKelimeler], [u].[OlusturanKullaniciId], [u].[SeoBaslik], [u].[Sira], [u].[Slug], [u].[StokMiktari], [u].[UpdatedAt] AS [UpdatedAt0], [u].[UrunKategoriId], [u].[UrunMarkaId], [u0].[Id] AS [Id1], [u0].[AltMetin], [u0].[CreatedAt] AS [CreatedAt1], [u0].[GorselUrl], [u0].[IsDeleted] AS [IsDeleted1], [u0].[IsMainImage], [u0].[Sira] AS [Sira0], [u0].[UpdatedAt] AS [UpdatedAt1], [u0].[UrunId] AS [UrunId0]
+          FROM [SepetItemleri] AS [s0]
+          INNER JOIN [Urunler] AS [u] ON [s0].[UrunId] = [u].[Id]
+          LEFT JOIN [UrunGorselleri] AS [u0] ON [u].[Id] = [u0].[UrunId]
+      ) AS [s2] ON [s1].[Id] = [s2].[SepetId]
+      ORDER BY [s1].[Id], [s2].[Id], [s2].[Id0]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Sepetler] ([AppUserId], [CreatedAt], [IsDeleted], [SessionId], [UpdatedAt])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [s1].[Id], [s1].[AppUserId], [s1].[CreatedAt], [s1].[IsDeleted], [s1].[SessionId], [s1].[UpdatedAt], [s2].[Id], [s2].[CreatedAt], [s2].[IsDeleted], [s2].[Miktar], [s2].[SepetId], [s2].[UpdatedAt], [s2].[UrunId], [s2].[Id0], [s2].[Aciklama], [s2].[Ad], [s2].[CreatedAt0], [s2].[Fiyat], [s2].[IsActive], [s2].[IsCatalogOnly], [s2].[IsDeleted0], [s2].[IsFeatured], [s2].[KisaAciklama], [s2].[Marka], [s2].[MetaAciklama], [s2].[MetaAnahtarKelimeler], [s2].[OlusturanKullaniciId], [s2].[SeoBaslik], [s2].[Sira], [s2].[Slug], [s2].[StokMiktari], [s2].[UpdatedAt0], [s2].[UrunKategoriId], [s2].[UrunMarkaId], [s2].[Id1], [s2].[AltMetin], [s2].[CreatedAt1], [s2].[GorselUrl], [s2].[IsDeleted1], [s2].[IsMainImage], [s2].[Sira0], [s2].[UpdatedAt1], [s2].[UrunId0]
+      FROM (
+          SELECT TOP(1) [s].[Id], [s].[AppUserId], [s].[CreatedAt], [s].[IsDeleted], [s].[SessionId], [s].[UpdatedAt]
+          FROM [Sepetler] AS [s]
+          WHERE [s].[SessionId] = @__sessionId_0 AND [s].[AppUserId] IS NULL
+      ) AS [s1]
+      LEFT JOIN (
+          SELECT [s0].[Id], [s0].[CreatedAt], [s0].[IsDeleted], [s0].[Miktar], [s0].[SepetId], [s0].[UpdatedAt], [s0].[UrunId], [u].[Id] AS [Id0], [u].[Aciklama], [u].[Ad], [u].[CreatedAt] AS [CreatedAt0], [u].[Fiyat], [u].[IsActive], [u].[IsCatalogOnly], [u].[IsDeleted] AS [IsDeleted0], [u].[IsFeatured], [u].[KisaAciklama], [u].[Marka], [u].[MetaAciklama], [u].[MetaAnahtarKelimeler], [u].[OlusturanKullaniciId], [u].[SeoBaslik], [u].[Sira], [u].[Slug], [u].[StokMiktari], [u].[UpdatedAt] AS [UpdatedAt0], [u].[UrunKategoriId], [u].[UrunMarkaId], [u0].[Id] AS [Id1], [u0].[AltMetin], [u0].[CreatedAt] AS [CreatedAt1], [u0].[GorselUrl], [u0].[IsDeleted] AS [IsDeleted1], [u0].[IsMainImage], [u0].[Sira] AS [Sira0], [u0].[UpdatedAt] AS [UpdatedAt1], [u0].[UrunId] AS [UrunId0]
+          FROM [SepetItemleri] AS [s0]
+          INNER JOIN [Urunler] AS [u] ON [s0].[UrunId] = [u].[Id]
+          LEFT JOIN [UrunGorselleri] AS [u0] ON [u].[Id] = [u0].[UrunId]
+      ) AS [s2] ON [s1].[Id] = [s2].[SepetId]
+      ORDER BY [s1].[Id], [s2].[Id], [s2].[Id0]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Sepetler] ([AppUserId], [CreatedAt], [IsDeleted], [SessionId], [UpdatedAt])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [s1].[Id], [s1].[AppUserId], [s1].[CreatedAt], [s1].[IsDeleted], [s1].[SessionId], [s1].[UpdatedAt], [s2].[Id], [s2].[CreatedAt], [s2].[IsDeleted], [s2].[Miktar], [s2].[SepetId], [s2].[UpdatedAt], [s2].[UrunId], [s2].[Id0], [s2].[Aciklama], [s2].[Ad], [s2].[CreatedAt0], [s2].[Fiyat], [s2].[IsActive], [s2].[IsCatalogOnly], [s2].[IsDeleted0], [s2].[IsFeatured], [s2].[KisaAciklama], [s2].[Marka], [s2].[MetaAciklama], [s2].[MetaAnahtarKelimeler], [s2].[OlusturanKullaniciId], [s2].[SeoBaslik], [s2].[Sira], [s2].[Slug], [s2].[StokMiktari], [s2].[UpdatedAt0], [s2].[UrunKategoriId], [s2].[UrunMarkaId], [s2].[Id1], [s2].[AltMetin], [s2].[CreatedAt1], [s2].[GorselUrl], [s2].[IsDeleted1], [s2].[IsMainImage], [s2].[Sira0], [s2].[UpdatedAt1], [s2].[UrunId0]
+      FROM (
+          SELECT TOP(1) [s].[Id], [s].[AppUserId], [s].[CreatedAt], [s].[IsDeleted], [s].[SessionId], [s].[UpdatedAt]
+          FROM [Sepetler] AS [s]
+          WHERE [s].[SessionId] = @__sessionId_0 AND [s].[AppUserId] IS NULL
+      ) AS [s1]
+      LEFT JOIN (
+          SELECT [s0].[Id], [s0].[CreatedAt], [s0].[IsDeleted], [s0].[Miktar], [s0].[SepetId], [s0].[UpdatedAt], [s0].[UrunId], [u].[Id] AS [Id0], [u].[Aciklama], [u].[Ad], [u].[CreatedAt] AS [CreatedAt0], [u].[Fiyat], [u].[IsActive], [u].[IsCatalogOnly], [u].[IsDeleted] AS [IsDeleted0], [u].[IsFeatured], [u].[KisaAciklama], [u].[Marka], [u].[MetaAciklama], [u].[MetaAnahtarKelimeler], [u].[OlusturanKullaniciId], [u].[SeoBaslik], [u].[Sira], [u].[Slug], [u].[StokMiktari], [u].[UpdatedAt] AS [UpdatedAt0], [u].[UrunKategoriId], [u].[UrunMarkaId], [u0].[Id] AS [Id1], [u0].[AltMetin], [u0].[CreatedAt] AS [CreatedAt1], [u0].[GorselUrl], [u0].[IsDeleted] AS [IsDeleted1], [u0].[IsMainImage], [u0].[Sira] AS [Sira0], [u0].[UpdatedAt] AS [UpdatedAt1], [u0].[UrunId] AS [UrunId0]
+          FROM [SepetItemleri] AS [s0]
+          INNER JOIN [Urunler] AS [u] ON [s0].[UrunId] = [u].[Id]
+          LEFT JOIN [UrunGorselleri] AS [u0] ON [u].[Id] = [u0].[UrunId]
+      ) AS [s2] ON [s1].[Id] = [s2].[SepetId]
+      ORDER BY [s1].[Id], [s2].[Id], [s2].[Id0]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Sepetler] ([AppUserId], [CreatedAt], [IsDeleted], [SessionId], [UpdatedAt])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4);

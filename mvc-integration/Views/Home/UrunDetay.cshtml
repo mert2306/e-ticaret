@@ -1,0 +1,77 @@
+@using System.Globalization
+@model Urun
+@{
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+    var images = Model.Gorseller?.OrderByDescending(g => g.IsMainImage).ThenBy(g => g.Sira).ToList() ?? [];
+    var fallbackImage = "/enes-theme/images/products/city-pumps-ip500.jpeg";
+    var mainImage = images.FirstOrDefault()?.GorselUrl ?? fallbackImage;
+    var approvedComments = Model.Yorumlar?.Where(y => y.IsApproved).OrderByDescending(y => y.CreatedAt).ToList() ?? [];
+    var averageRating = approvedComments.Count > 0 ? approvedComments.Average(y => y.Puan) : 0;
+    ViewData["Title"] ??= Model.Ad;
+}
+<section class="product-detail">
+    <div class="site-container">
+        <nav class="page-breadcrumb dark"><a href="/">Ana Sayfa</a><i class="bi bi-chevron-right"></i><a asp-action="Magaza">Mağaza</a><i class="bi bi-chevron-right"></i><span>@Model.Ad</span></nav>
+        <div class="product-detail-grid">
+            <div class="product-gallery" data-reveal>
+                <div class="product-gallery-main"><img src="@mainImage" alt="@Model.Ad" data-gallery-main></div>
+                @if (images.Count > 1)
+                {
+                    <div class="product-thumbs">
+                        @foreach (var image in images)
+                        {
+                            <button class="@(image == images.First() ? "active" : "")" type="button" data-gallery-thumb="@image.GorselUrl"><img src="@image.GorselUrl" alt="@(image.AltMetin ?? Model.Ad)"></button>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="product-info" data-reveal>
+                <span class="detail-category">@(Model.UrunKategori?.Ad ?? "Pompa Sistemleri")</span>
+                <h1>@Model.Ad</h1>
+                <div class="rating-row">
+                    @for (var star = 1; star <= 5; star++) { <i class="bi @(star <= Math.Round(averageRating) ? "bi-star-fill" : "bi-star")"></i> }
+                    <a href="#yorumlar">@approvedComments.Count değerlendirme</a>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.KisaAciklama)) { <p class="detail-lead">@Model.KisaAciklama</p> }
+                <div class="detail-price-new">@Model.Fiyat.ToString("N2", culture) TL</div>
+                <div class="detail-meta">
+                    <div class="row"><div class="col-5">Kategori</div><div class="col-7"><strong>@(Model.UrunKategori?.Ad ?? "-")</strong></div></div>
+                    <div class="row"><div class="col-5">Stok Durumu</div><div class="col-7"><strong class="@(Model.StokMiktari > 0 ? "text-success" : "text-danger")">@(Model.StokMiktari > 0 ? "Stokta" : "Stokta yok")</strong></div></div>
+                    <div class="row"><div class="col-5">Ürün Kodu</div><div class="col-7"><strong>ENES-@Model.Id.ToString("D5")</strong></div></div>
+                </div>
+                @if (Model.StokMiktari > 0 && !Model.IsCatalogOnly)
+                {
+                    <div class="qty-buy-row"><label class="visually-hidden" for="detail-qty">Adet</label><select class="form-select" id="detail-qty">@for (var quantity = 1; quantity <= Math.Min(10, Model.StokMiktari); quantity++) { <option value="@quantity">@quantity</option> }</select><button class="btn btn-enes flex-grow-1" type="button" data-add-cart="@Model.Id" data-quantity-source="#detail-qty"><i class="bi bi-cart-plus me-2"></i>SEPETE EKLE</button><button class="btn detail-wishlist" type="button" data-wishlist-id="@Model.Id" aria-label="Favorilere ekle"><i class="bi bi-heart"></i></button></div>
+                    <button class="btn btn-outline-enes w-100 py-3" type="button" data-quick-buy="@Model.Id" data-quantity-source="#detail-qty">HEMEN SATIN AL</button>
+                }
+                else if (Model.IsCatalogOnly)
+                {
+                    <a class="btn btn-enes w-100 py-3" asp-action="Iletisim">FİYAT VE TEKNİK TEKLİF AL</a>
+                }
+                else
+                {
+                    <form class="stock-notify" asp-action="GelinceHaberVer" method="post"><input type="hidden" name="urunId" value="@Model.Id"><label for="notify-email">Ürün gelince haber ver</label><div><input id="notify-email" name="email" type="email" placeholder="E-posta adresiniz" required><button type="submit">HABER VER</button></div></form>
+                }
+                <div class="detail-assurances"><div><i class="bi bi-shield-check"></i><span><strong>Güvenli alışveriş</strong><small>Bilgileriniz korunur</small></span></div><div><i class="bi bi-truck"></i><span><strong>Hızlı gönderim</strong><small>Özenli paketleme</small></span></div><div><i class="bi bi-headset"></i><span><strong>Teknik destek</strong><small>Uzman ekip</small></span></div></div>
+            </div>
+        </div>
+
+        <div class="detail-tabs section-space pb-0" data-reveal>
+            <ul class="nav nav-tabs" role="tablist"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#description" type="button">ÜRÜN AÇIKLAMASI</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#delivery" type="button">TESLİMAT VE DESTEK</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#reviews" type="button">DEĞERLENDİRMELER (@approvedComments.Count)</button></li></ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="description">@if (string.IsNullOrWhiteSpace(Model.Aciklama)) { <p>Bu ürün için ayrıntılı teknik açıklama hazırlanmaktadır. Doğru seçim için ekibimizden bilgi alabilirsiniz.</p> } else { @Html.Raw(Model.Aciklama) }</div>
+                <div class="tab-pane fade" id="delivery"><h2>Güvenli teslimat ve satış sonrası destek</h2><p>Siparişiniz ürünün yapısına uygun biçimde paketlenir. Kurulum, devreye alma ve ürün seçimi hakkında teknik destek almak için bizimle iletişime geçebilirsiniz.</p></div>
+                <div class="tab-pane fade" id="reviews"><div id="yorumlar">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form class="review-form" asp-action="YorumYap" method="post"><input type="hidden" name="urunId" value="@Model.Id"><div><label for="puan">Puanınız</label><select id="puan" name="puan" class="form-select" required><option value="5">5 - Mükemmel</option><option value="4">4 - Çok iyi</option><option value="3">3 - İyi</option><option value="2">2 - Orta</option><option value="1">1 - Zayıf</option></select></div><div class="flex-grow-1"><label for="yorumMetni">Yorumunuz</label><textarea id="yorumMetni" name="yorumMetni" class="form-control" rows="3" maxlength="1000" required></textarea></div><button class="btn btn-enes" type="submit">YORUMU GÖNDER</button></form>
+                    }
+                    else { <p class="review-login-note">Değerlendirme yapmak için <a asp-controller="Hesap" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">giriş yapın</a>.</p> }
+                    <div class="review-list">
+                    @if (approvedComments.Count > 0) { @foreach (var comment in approvedComments) { <article class="review-item"><div><strong>@(comment.AppUser is null ? "Enes Teknik müşterisi" : $"{comment.AppUser.FirstName} {comment.AppUser.LastName}")</strong><span>@comment.CreatedAt.ToString("dd.MM.yyyy")</span></div><div class="rating-row">@for (var star = 1; star <= 5; star++) { <i class="bi @(star <= comment.Puan ? "bi-star-fill" : "bi-star")"></i> }</div><p>@comment.YorumMetni</p></article> } } else { <p>Bu ürün için henüz değerlendirme yapılmamış.</p> }
+                    </div>
+                </div></div>
+            </div>
+        </div>
+    </div>
+</section>

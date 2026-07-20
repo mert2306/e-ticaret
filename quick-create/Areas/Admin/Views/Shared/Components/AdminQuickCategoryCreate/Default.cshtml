@@ -1,0 +1,21 @@
+@model IReadOnlyList<UrunKategori>
+
+<div id="quickCategoryModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4" data-quick-modal aria-hidden="true">
+    <button type="button" class="absolute inset-0 bg-slate-950/55 backdrop-blur-sm" data-quick-modal-close aria-label="Kapat"></button>
+    <div class="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="quickCategoryTitle">
+        <form asp-area="Admin" asp-controller="Urun" asp-action="QuickCreateCategory" method="post" data-quick-create-form data-target-select="UrunKategoriId">
+            <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+                <div><span class="text-xs font-bold uppercase tracking-wider text-blue-600">Hızlı oluştur</span><h2 id="quickCategoryTitle" class="mt-1 text-xl font-bold text-slate-900">Yeni ürün kategorisi</h2></div>
+                <button type="button" class="grid h-10 w-10 place-items-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-800" data-quick-modal-close aria-label="Kapat"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="space-y-4 p-6">
+                <div class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" data-quick-create-error></div>
+                <div><label for="quickCategoryName" class="mb-1 block text-sm font-semibold text-slate-700">Kategori adı</label><input id="quickCategoryName" name="ad" maxlength="150" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="Örn. Dalgıç Pompalar" /></div>
+                <div><label for="quickParentCategory" class="mb-1 block text-sm font-semibold text-slate-700">Üst kategori <span class="font-normal text-slate-400">(isteğe bağlı)</span></label><select id="quickParentCategory" name="ustKategoriId" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5"><option value="">Üst kategori yok</option>@foreach (var category in Model) { <option value="@category.Id">@category.Ad</option> }</select></div>
+                <div><label for="quickCategoryDescription" class="mb-1 block text-sm font-semibold text-slate-700">Açıklama</label><textarea id="quickCategoryDescription" name="aciklama" rows="3" maxlength="1000" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="Kategori hakkında kısa açıklama"></textarea></div>
+                <div><label for="quickCategoryOrder" class="mb-1 block text-sm font-semibold text-slate-700">Gösterim sırası</label><input id="quickCategoryOrder" name="sira" type="number" value="0" class="w-full rounded-lg border border-slate-300 px-3 py-2.5" /></div>
+            </div>
+            <div class="flex justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4"><button type="button" class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100" data-quick-modal-close>Vazgeç</button><button type="submit" class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700" data-quick-submit><i class="fas fa-plus mr-2"></i>Kategoriyi oluştur</button></div>
+        </form>
+    </div>
+</div>

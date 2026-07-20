@@ -1,0 +1,8 @@
+@{
+    ViewData["Title"] = "Markalar";
+}
+<section class="page-hero"><div class="site-container"><nav class="page-breadcrumb"><a href="/">Ana Sayfa</a><i class="bi bi-chevron-right"></i><span>Markalar</span></nav><h1>Çözüm Ortaklarımız</h1><p>Dünyanın ve Türkiye'nin güvenilir pompa üreticilerini tek noktada keşfedin.</p></div></section>
+<section class="section-space"><div class="site-container"><div class="row g-3 g-lg-4 brand-directory">
+    @{ var brands = new[] { new[] { "GOULDS", "499afc00a78b6c0d.png" }, new[] { "XYLEM", "afe039e6a72cfa76.png" }, new[] { "FLYGT", "cb40c1c7bc6fa76d.png" }, new[] { "EBARA", "528c73171cf07f31.png" }, new[] { "SUMAK", "e88a61ce569dfa5b.png" }, new[] { "İMPO", "bc6741fb251a188e.png" }, new[] { "CITY PUMPS", "1013ca6fa1378b05.png" }, new[] { "ETNA", "7325cc53dc4506ef.png" } }; }
+    @foreach (var brand in brands) { <div class="col-6 col-md-4 col-lg-3" data-reveal><a class="brand-card brand-card-large" href="/Home/Magaza?q=@brand[0]"><img src="/enes-theme/images/site/@brand[1]" alt="@brand[0]"><span>@brand[0]</span><small>Ürünleri incele <i class="bi bi-arrow-right"></i></small></a></div> }
+</div></div></section>

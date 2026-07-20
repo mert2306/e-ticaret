@@ -1,0 +1,6 @@
+@model ShopViewModel
+@{
+    ViewData["Title"] = "Kampanyalar";
+}
+<section class="campaign-hero"><div class="site-container"><div data-reveal><span>ENES TEKNİK FIRSATLARI</span><h1>Güçlü sistemler,<br>avantajlı seçimler.</h1><p>Öne çıkan pompa ve hidrofor çözümlerini kampanya avantajlarıyla inceleyin.</p><a class="btn btn-light" href="#kampanya-urunleri">ÜRÜNLERİ GÖR <i class="bi bi-arrow-down"></i></a></div><img src="~/enes-theme/images/site/487f470f1649e0c4.jpg" alt="Kampanyalı hidrofor ve pompalar" data-reveal></div></section>
+<section class="section-space soft-bg" id="kampanya-urunleri"><div class="site-container"><div class="section-title"><h2>KAMPANYALI ÜRÜNLER</h2><span class="section-count">@Model.Urunler.Count ürün</span></div>@if (Model.Urunler.Count > 0) { <div class="row g-3 g-lg-4 product-grid">@foreach (var product in Model.Urunler) { <div class="col-6 col-md-4 col-xl-3" data-product-column data-reveal><partial name="_ProductCard" model="product" /></div> }</div> } else { <div class="empty-state content-card"><i class="bi bi-percent"></i><h2>Yeni kampanyalar hazırlanıyor</h2><p>Avantajlı ürünler yayınlandığında bu sayfada otomatik olarak yer alacak.</p></div> }</div></section>

@@ -1,0 +1,24 @@
+@model Favori
+@{
+    ViewData["Title"] = "Favorilerim";
+    var items = Model?.FavoriItemleri?.ToList() ?? [];
+}
+<section class="page-hero"><div class="site-container"><nav class="page-breadcrumb"><a href="/">Ana Sayfa</a><i class="bi bi-chevron-right"></i><span>Favorilerim</span></nav><h1>Favori Ürünlerim</h1><p>İlgilendiğiniz ürünleri burada saklayın ve kolayca sepetinize ekleyin.</p></div></section>
+<section class="section-space soft-bg">
+    <div class="site-container">
+        @if (items.Count > 0)
+        {
+            <div class="section-title"><h2>KAYDETTİĞİNİZ ÜRÜNLER</h2><span class="section-count">@items.Count ürün</span></div>
+            <div class="row g-3 g-lg-4 product-grid">
+                @foreach (var item in items)
+                {
+                    <div class="col-6 col-md-4 col-xl-3" data-product-column data-reveal><partial name="_ProductCard" model="item.Urun" /></div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state content-card" data-reveal><i class="bi bi-heart"></i><h2>Favori listeniz boş</h2><p>Beğendiğiniz ürünlerdeki kalp simgesine dokunarak daha sonra kolayca ulaşabilirsiniz.</p><a class="btn btn-enes" asp-controller="Home" asp-action="Magaza">ÜRÜNLERİ KEŞFET</a></div>
+        }
+    </div>
+</section>

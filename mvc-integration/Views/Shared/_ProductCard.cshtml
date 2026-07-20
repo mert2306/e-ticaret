@@ -1,0 +1,36 @@
+@using System.Globalization
+@model Enes_eTicaret.Entities.Models.Urun
+@{
+    var image = Model.Gorseller?.FirstOrDefault(g => g.IsMainImage) ?? Model.Gorseller?.OrderBy(g => g.Sira).FirstOrDefault();
+    var imageUrl = image?.GorselUrl ?? "/enes-theme/images/products/city-pumps-ip500-thumb.jpeg";
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+    var categoryName = Model.UrunKategori?.Ad ?? "Pompa Sistemleri";
+}
+<article class="product-card" data-product-card data-name="@Model.Ad" data-price="@Model.Fiyat.ToString(CultureInfo.InvariantCulture)">
+    @if (Model.IsFeatured)
+    {
+        <span class="discount-badge">ÖNE<br>ÇIKAN</span>
+    }
+    <button class="wishlist-button" type="button" data-wishlist-id="@Model.Id" aria-label="@Model.Ad ürününü favorilere ekle"><i class="bi bi-heart"></i></button>
+    <a class="product-image" asp-controller="Home" asp-action="Urun" asp-route-slug="@Model.Slug"><img src="@imageUrl" alt="@(image?.AltMetin ?? Model.Ad)" loading="lazy"></a>
+    <div class="product-card-body">
+        <div class="product-brand">@categoryName.ToUpperInvariant()</div>
+        <h3 class="product-name"><a asp-controller="Home" asp-action="Urun" asp-route-slug="@Model.Slug">@Model.Ad</a></h3>
+        <div class="stock-state @(Model.StokMiktari > 0 ? "in-stock" : "out-stock")"><i class="bi bi-circle-fill"></i>@(Model.StokMiktari > 0 ? "Stokta" : "Stokta yok")</div>
+        <div class="price-row"><strong class="new-price">@Model.Fiyat.ToString("N2", culture) TL</strong></div>
+        <div class="card-actions">
+            @if (Model.IsCatalogOnly)
+            {
+                <a class="btn btn-enes" asp-controller="Home" asp-action="Iletisim">TEKLİF AL</a>
+            }
+            else if (Model.StokMiktari > 0)
+            {
+                <button class="btn btn-enes" type="button" data-add-cart="@Model.Id"><i class="bi bi-cart-plus me-1"></i> SEPETE EKLE</button>
+            }
+            else
+            {
+                <a class="btn btn-outline-enes" asp-controller="Home" asp-action="Urun" asp-route-slug="@Model.Slug">İNCELE</a>
+            }
+        </div>
+    </div>
+</article>

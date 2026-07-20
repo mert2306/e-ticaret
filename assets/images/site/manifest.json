@@ -1,0 +1,786 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "4ad3c662152bd677",
+      "kind": "image",
+      "name": "logo.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\4ad3c662152bd677.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/logo.png?revision=1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "28fbebbb9fa46401",
+      "kind": "image",
+      "name": "SMT%20250-100%20MOTORLU%20RENDER.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\28fbebbb9fa46401.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/categories/3/SMT%20250-100%20MOTORLU%20RENDER.png?revision=1763371902"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "bd8ed6880b95517f",
+      "kind": "image",
+      "name": "SS_toplu.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\bd8ed6880b95517f.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/categories/2/SS_toplu.jpg?revision=1763372016"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "3f1c399eaa2c12d8",
+      "kind": "image",
+      "name": "SHT16%20C%20RENDER.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\3f1c399eaa2c12d8.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/categories/1/SHT16%20C%20RENDER.png?revision=1763467126"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "51a2e5c54e1d409d",
+      "kind": "image",
+      "name": "frekans%20kontrollu%20sirkulasyon%20pompasi.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\51a2e5c54e1d409d.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/categories/369/frekans%20kontrollu%20sirkulasyon%20pompasi.jpg?revision=1763467563"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "4dfd79a09f2c9b20",
+      "kind": "image",
+      "name": "endustriyel-pompa.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\4dfd79a09f2c9b20.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/categories/336/endustriyel-pompa.jpg?revision=1754131969"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "1b4a1980582c200d",
+      "kind": "image",
+      "name": "wc%20tahliye%20pompasi.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\1b4a1980582c200d.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/categories/179/wc%20tahliye%20pompasi.jpg?revision=1754131976"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "39a99171ec33de09",
+      "kind": "image",
+      "name": "yedek-parcalar.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\39a99171ec33de09.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/categories/9/yedek-parcalar.jpg?revision=1754131988"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "487f470f1649e0c4",
+      "kind": "image",
+      "name": "entry_slider_image_1.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\487f470f1649e0c4.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/entry_slider_image_1.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "45319479659e0bbb",
+      "kind": "image",
+      "name": "entry_slider_image_2.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\45319479659e0bbb.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/entry_slider_image_2.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "a86baa5c2400cdca",
+      "kind": "image",
+      "name": "theme_banner_image_1.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\a86baa5c2400cdca.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/theme_banner_image_1.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "4947ea3067b75a58",
+      "kind": "image",
+      "name": "theme_banner_image_2.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\4947ea3067b75a58.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/theme_banner_image_2.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7e07424e5f8ffe54",
+      "kind": "image",
+      "name": "theme_banner_image_4.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\7e07424e5f8ffe54.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/theme_banner_image_4.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "f00c05a95cbd3ecf",
+      "kind": "image",
+      "name": "category_banner_image_1.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\f00c05a95cbd3ecf.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_1.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "6e09087370201b31",
+      "kind": "image",
+      "name": "category_banner_image_2.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\6e09087370201b31.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_2.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "e9be1f8e834db64b",
+      "kind": "image",
+      "name": "category_banner_image_3.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\e9be1f8e834db64b.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_3.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "e1a8b0f0637b0b04",
+      "kind": "image",
+      "name": "category_banner_image_4.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\e1a8b0f0637b0b04.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_4.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "e7a8acd1b7c7ba80",
+      "kind": "image",
+      "name": "category_banner_image_5.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\e7a8acd1b7c7ba80.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_5.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "ccaab4cb3da87aff",
+      "kind": "image",
+      "name": "category_banner_image_6.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\ccaab4cb3da87aff.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_6.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "25e4757d271a0d76",
+      "kind": "image",
+      "name": "category_banner_image_7.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\25e4757d271a0d76.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_7.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "690f2a83c1d78d07",
+      "kind": "image",
+      "name": "category_banner_image_8.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\690f2a83c1d78d07.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_8.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "4027f0987e4f489f",
+      "kind": "image",
+      "name": "loader.gif",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\4027f0987e4f489f.gif",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/images/loader.gif?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "4fed47e95d73318e",
+      "kind": "image",
+      "name": "theme_banner_image_17.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\4fed47e95d73318e.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/theme_banner_image_17.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "8aee25e8e2e0c57d",
+      "kind": "image",
+      "name": "category_banner_image_18.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\8aee25e8e2e0c57d.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_18.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7b3f56ee2689ca4b",
+      "kind": "image",
+      "name": "category_banner_image_19.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\7b3f56ee2689ca4b.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_19.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "1776f5311decaf37",
+      "kind": "image",
+      "name": "category_banner_image_20.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\1776f5311decaf37.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_20.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "09945d6495618752",
+      "kind": "image",
+      "name": "category_banner_image_21.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\09945d6495618752.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_21.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "ea5bcb91efa69b16",
+      "kind": "image",
+      "name": "category_banner_image_22.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\ea5bcb91efa69b16.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_22.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/jpeg",
+      "id": "babb91cb1d5d73ad",
+      "kind": "image",
+      "name": "category_banner_image_23.jpeg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\babb91cb1d5d73ad.jpeg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_23.jpeg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "6f48d587b1166d10",
+      "kind": "image",
+      "name": "category_banner_image_24.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\6f48d587b1166d10.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_24.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "bd4621d50b0839c6",
+      "kind": "image",
+      "name": "category_banner_image_25.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\bd4621d50b0839c6.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_25.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7325cc53dc4506ef",
+      "kind": "image",
+      "name": "theme_banner_image_26.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\7325cc53dc4506ef.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/theme_banner_image_26.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "67046dacc941d52a",
+      "kind": "image",
+      "name": "category_banner_image_27.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\67046dacc941d52a.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_27.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "70d4791ce9222c22",
+      "kind": "image",
+      "name": "category_banner_image_28.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\70d4791ce9222c22.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_28.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "4e36034acdc7075d",
+      "kind": "image",
+      "name": "category_banner_image_29.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\4e36034acdc7075d.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_29.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "8d9d3e47a0afa64a",
+      "kind": "image",
+      "name": "category_banner_image_30.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\8d9d3e47a0afa64a.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_30.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "86ae06cac36617f0",
+      "kind": "image",
+      "name": "category_banner_image_31.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\86ae06cac36617f0.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_31.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "431f60b05c4a82b1",
+      "kind": "image",
+      "name": "category_banner_image_33.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\431f60b05c4a82b1.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_33.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "1afed536471961f8",
+      "kind": "image",
+      "name": "category_banner_image_34.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\1afed536471961f8.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_34.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "2abe6249ef78b55a",
+      "kind": "image",
+      "name": "category_banner_image_35.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\2abe6249ef78b55a.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_35.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "5ab3a7baf149ef4d",
+      "kind": "image",
+      "name": "theme_banner_image_5.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\5ab3a7baf149ef4d.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/theme_banner_image_5.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "35e86d46422d585f",
+      "kind": "image",
+      "name": "category_banner_image_9.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\35e86d46422d585f.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_9.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "88b8d7441a9011f9",
+      "kind": "image",
+      "name": "category_banner_image_10.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\88b8d7441a9011f9.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_10.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "b2eca4c6eca2a9dc",
+      "kind": "image",
+      "name": "category_banner_image_11.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\b2eca4c6eca2a9dc.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_11.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "dcc7429ec60bab18",
+      "kind": "image",
+      "name": "category_banner_image_12.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\dcc7429ec60bab18.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_12.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "a0558737e6937d6e",
+      "kind": "image",
+      "name": "category_banner_image_14.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\a0558737e6937d6e.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_14.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "f7a0802d23b3f083",
+      "kind": "image",
+      "name": "category_banner_image_15.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\f7a0802d23b3f083.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_15.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "5531e6bc590f346a",
+      "kind": "image",
+      "name": "theme_banner_image_27.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\5531e6bc590f346a.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/theme_banner_image_27.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/png",
+      "id": "b24818e64589aef2",
+      "kind": "image",
+      "name": "category_banner_image_36.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\b24818e64589aef2.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_36.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "5de6f729c7990e42",
+      "kind": "image",
+      "name": "category_banner_image_37.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\5de6f729c7990e42.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_37.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7a2a7c7a7b215569",
+      "kind": "image",
+      "name": "category_banner_image_38.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\7a2a7c7a7b215569.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_38.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "81c5affbe51da2c5",
+      "kind": "image",
+      "name": "category_banner_image_39.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\81c5affbe51da2c5.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_39.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/png",
+      "id": "5263c6c7c9a3c7d2",
+      "kind": "image",
+      "name": "category_banner_image_40.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\5263c6c7c9a3c7d2.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_40.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "8f1588586f1d88b9",
+      "kind": "image",
+      "name": "category_banner_image_41.jpeg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\8f1588586f1d88b9.jpeg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_41.jpeg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "2d0b8e28ba8b5b78",
+      "kind": "image",
+      "name": "category_banner_image_42.jpeg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\2d0b8e28ba8b5b78.jpeg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_42.jpeg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "fc88308eb059c8da",
+      "kind": "image",
+      "name": "category_banner_image_43.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\fc88308eb059c8da.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/category_banner_image_43.jpg?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "00eb93b43fe9c0ad",
+      "kind": "image",
+      "name": "blog-13.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\00eb93b43fe9c0ad.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/blogs/blog-13.png?revision=1730731726"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "d1285840000d21a3",
+      "kind": "image",
+      "name": "blog-12.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\d1285840000d21a3.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/blogs/blog-12.jpg?revision=1729865295"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7f2e1ef8c043cd72",
+      "kind": "image",
+      "name": "blog-11.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\7f2e1ef8c043cd72.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/blogs/blog-11.jpg?revision=1729779545"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "88656cf756fa98d0",
+      "kind": "image",
+      "name": "blog-10.jpeg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\88656cf756fa98d0.jpeg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/blogs/blog-10.jpeg?revision=1728655660"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "10b0dcc3cd59797a",
+      "kind": "image",
+      "name": "theme_banner_image_7.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\10b0dcc3cd59797a.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/theme_banner_image_7.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "aebffaa42762a0b9",
+      "kind": "image",
+      "name": "theme_banner_image_8.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\aebffaa42762a0b9.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/theme_banner_image_8.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "1013ca6fa1378b05",
+      "kind": "image",
+      "name": "shopping_banner_image_1.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\1013ca6fa1378b05.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/shopping_banner_image_1.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "04451bc715653f6e",
+      "kind": "image",
+      "name": "shopping_banner_image_2.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\04451bc715653f6e.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/shopping_banner_image_2.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "15cba30ad5a263ec",
+      "kind": "image",
+      "name": "shopping_banner_image_3.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\15cba30ad5a263ec.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/shopping_banner_image_3.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "fa79750023e6ae8a",
+      "kind": "image",
+      "name": "shopping_banner_image_4.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\fa79750023e6ae8a.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/shopping_banner_image_4.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "cf12b300eef4cbb2",
+      "kind": "image",
+      "name": "footer_ssl_image.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\cf12b300eef4cbb2.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/footer_ssl_image.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7f63b0a4c2055355",
+      "kind": "image",
+      "name": "theme_banner_image_13.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\7f63b0a4c2055355.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/themes/selftpl_63f4563787eb9/assets/uploads/theme_banner_image_13.png?revision=8.4.3.0-2-1783587028"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "499afc00a78b6c0d",
+      "kind": "image",
+      "name": "goulds-water-technology.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\499afc00a78b6c0d.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/39/goulds-water-technology.png?revision=1729864745"
+    },
+    {
+      "contentType": "image/png",
+      "id": "afe039e6a72cfa76",
+      "kind": "image",
+      "name": "xylem%20logo.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\afe039e6a72cfa76.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/272/xylem%20logo.png?revision=1700546739"
+    },
+    {
+      "contentType": "image/png",
+      "id": "cb40c1c7bc6fa76d",
+      "kind": "image",
+      "name": "flygt%20pump%20turkiye.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\cb40c1c7bc6fa76d.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/15/flygt%20pump%20turkiye.png?revision=1729864729"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "65710e272e6d5272",
+      "kind": "image",
+      "name": "lowara%20pompa%20turkiye.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\65710e272e6d5272.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/3/lowara%20pompa%20turkiye.jpg?revision=1729756812"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "528c73171cf07f31",
+      "kind": "image",
+      "name": "ebara%20pompa.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\528c73171cf07f31.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/152/ebara%20pompa.png?revision=1759570567"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "d6a08273735a8ff9",
+      "kind": "image",
+      "name": "indir.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\d6a08273735a8ff9.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/11/indir.png?revision=1713773320"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "d37517405de84d5d",
+      "kind": "image",
+      "name": "KSB%2Blogo.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\d37517405de84d5d.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/169/KSB%2Blogo.jpg?revision=1700031316"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "1636e66c5e2fd8fc",
+      "kind": "image",
+      "name": "standart-pompa.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\1636e66c5e2fd8fc.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/146/standart-pompa.jpg?revision=1729864756"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "474748e55d079eb0",
+      "kind": "image",
+      "name": "Pedrollo%20Pompa.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\474748e55d079eb0.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/75/Pedrollo%20Pompa.png?revision=1729864894"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7ea9ae1f47983c83",
+      "kind": "image",
+      "name": "tapflo-pompa-satis.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\7ea9ae1f47983c83.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/244/tapflo-pompa-satis.png?revision=1700030355"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "8a04dd1591d445b0",
+      "kind": "image",
+      "name": "grundfos%20pompa%20turkiye.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\8a04dd1591d445b0.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/14/grundfos%20pompa%20turkiye.png?revision=1700031276"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "e88a61ce569dfa5b",
+      "kind": "image",
+      "name": "sumak%20pompa%20logo.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\e88a61ce569dfa5b.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/10/sumak%20pompa%20logo.png?revision=1713771859"
+    },
+    {
+      "contentType": "image/png",
+      "id": "bc6741fb251a188e",
+      "kind": "image",
+      "name": "impo-logo.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\bc6741fb251a188e.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/7/impo-logo.png?revision=1713771935"
+    },
+    {
+      "contentType": "image/jpeg",
+      "id": "715531b849784025",
+      "kind": "image",
+      "name": "logo.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\715531b849784025.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/1/logo.jpg?revision=1713857857"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "c6ebb9ae0fa3bdda",
+      "kind": "image",
+      "name": "indir.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\c6ebb9ae0fa3bdda.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/43/indir.png?revision=1730728178"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "60a93e19cdd8be0b",
+      "kind": "image",
+      "name": "water_is_life.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\60a93e19cdd8be0b.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/12/water_is_life.png?revision=1713859021"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "2cd415931ceb8eb9",
+      "kind": "image",
+      "name": "diapump-diyaframli-pompa.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\2cd415931ceb8eb9.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/221/diapump-diyaframli-pompa.png?revision=1700031788"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "35cf5b69dc4bc331",
+      "kind": "image",
+      "name": "miksan%20pompa%20bayi.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\35cf5b69dc4bc331.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/166/miksan%20pompa%20bayi.jpg?revision=1713869747"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "596eb83b1bccf262",
+      "kind": "image",
+      "name": "seko-kimyasal-pompa.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\596eb83b1bccf262.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/228/seko-kimyasal-pompa.png?revision=1700031856"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "c2033022d51aa504",
+      "kind": "image",
+      "name": "Etna_logo.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\c2033022d51aa504.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/16/Etna_logo.png?revision=1713859859"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "98fd5dceb99825f1",
+      "kind": "image",
+      "name": "pomkar%20pompa-logojpg.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\98fd5dceb99825f1.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/239/pomkar%20pompa-logojpg.jpg?revision=1700031908"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "42249aef114b2dcc",
+      "kind": "image",
+      "name": "element%20basinc%20salteri.jpg",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\42249aef114b2dcc.jpg",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/17/element%20basinc%20salteri.jpg?revision=1713867693"
+    },
+    {
+      "contentType": "image/png",
+      "id": "c1dc8acc796c3728",
+      "kind": "image",
+      "name": "pentax.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\c1dc8acc796c3728.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/40/pentax.png?revision=1715766897"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "f617fc4a93fcb854",
+      "kind": "image",
+      "name": "TROY.png",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\f617fc4a93fcb854.png",
+      "url": "https://www.pompamerkezi.com/idea/ek/91/myassets/brands/85/TROY.png?revision=1701859060"
+    },
+    {
+      "contentType": "image/x-icon",
+      "id": "6bb2f5bdd154b48a",
+      "kind": "image",
+      "name": "favicon.ico",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\6bb2f5bdd154b48a.ico",
+      "url": "https://www.pompamerkezi.com/favicon.ico?revision=8.4.3.0-0"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "e4dd6041dbe26fc1",
+      "kind": "font",
+      "name": "fa-solid-900.woff2",
+      "path": "C:\\Users\\mertc\\AppData\\Local\\Temp\\browser-use\\assets\\0c3ad3f3-3d14-42ce-ab16-2673a873b978\\e4dd6041dbe26fc1.woff2",
+      "url": "https://www.pompamerkezi.com/8.4.3.0/storefront/assets/font/fontawesome/fa-solid-900.woff2"
+    }
+  ],
+  "failures": [
+    {
+      "contentType": null,
+      "id": "641d35e8d040199c",
+      "name": "17640968309",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at IH (<anonymous>:1:41)\n    at <anonymous>:1:354",
+      "url": "https://www.google.com/pagead/1p-user-list/17640968309/?random=1784388541742&cv=11&fst=1784386800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be67f0z89232076024za20gzb9232076024zd9232076024xec&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~118131810~118395335~118897920~118897930~119793972~119896803&u_w=1728&u_h=1152&url=https%3A%2F%2Fwww.pompamerkezi.com%2F&rcb=14&frm=0&tiba=POMPA%20MERKEZ%C4%B0%20-%20PHS%20POMPA%20VE%20H%C4%B0DROFOR%20S%C4%B0STEMLER%C4%B0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1258683033.1784388542&uaa=x86&uab=64&uafvl=Not%253BA%253DBrand%3B8.0.0.0%7CChromium%3B150.0.7871.124%7CGoogle%2520Chrome%3B150.0.7871.124&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS0wEAEQoqgcDL6mnLl-egxRHQBKo3s-1L3MENAXcf0ZYczGBvI0bnhzaiHWWTfij8Upsr8aRzwcytCbK6H1jKH2ZontZ6Fzoi8xk01L_7D5IcCQ8PNlbnoeZSv-r7ma5ybr7eDg2M1WUdeEZTNflq2JjA8jmcK2B3yKqavGqVZktWd4jD_h1Imm3iQuDHbCVpL3oeH00B3lCzojzjDuEyt8_LcWMU-GxUvwb9ucJyk-WtKa47vPk0ltkfC6cm9eHEX_k4N_vIdCVJxqlDF7tP2AIHFlWP&random=122591348&rmt_tld=0&ipr=y"
+    },
+    {
+      "contentType": null,
+      "id": "26cd5d8066444cd5",
+      "name": "17640968309",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at IH (<anonymous>:1:41)\n    at <anonymous>:1:354",
+      "url": "https://www.google.com.tr/pagead/1p-user-list/17640968309/?random=1784388541742&cv=11&fst=1784386800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be67f0z89232076024za20gzb9232076024zd9232076024xec&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~118131810~118395335~118897920~118897930~119793972~119896803&u_w=1728&u_h=1152&url=https%3A%2F%2Fwww.pompamerkezi.com%2F&rcb=14&frm=0&tiba=POMPA%20MERKEZ%C4%B0%20-%20PHS%20POMPA%20VE%20H%C4%B0DROFOR%20S%C4%B0STEMLER%C4%B0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1258683033.1784388542&uaa=x86&uab=64&uafvl=Not%253BA%253DBrand%3B8.0.0.0%7CChromium%3B150.0.7871.124%7CGoogle%2520Chrome%3B150.0.7871.124&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS0wEAEQoqgcDL6mnLl-egxRHQBKo3s-1L3MENAXcf0ZYczGBvI0bnhzaiHWWTfij8Upsr8aRzwcytCbK6H1jKH2ZontZ6Fzoi8xk01L_7D5IcCQ8PNlbnoeZSv-r7ma5ybr7eDg2M1WUdeEZTNflq2JjA8jmcK2B3yKqavGqVZktWd4jD_h1Imm3iQuDHbCVpL3oeH00B3lCzojzjDuEyt8_LcWMU-GxUvwb9ucJyk-WtKa47vPk0ltkfC6cm9eHEX_k4N_vIdCVJxqlDF7tP2AIHFlWP&random=122591348&rmt_tld=1&ipr=y"
+    },
+    {
+      "contentType": null,
+      "id": "a276bfaa82beb8fa",
+      "name": "17640968309",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at IH (<anonymous>:1:41)\n    at <anonymous>:1:354",
+      "url": "https://www.google.com/pagead/1p-user-list/17640968309/?random=1784388541804&cv=11&fst=1784386800000&bg=ffffff&guid=ON&async=1&gtm=45be67f0z89232076024za20gzb9232076024zd9232076024xea&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~118131810~118395335~118897920~118897930~119793972~119896803&u_w=1728&u_h=1152&url=https%3A%2F%2Fwww.pompamerkezi.com%2F&rcb=14&frm=0&tiba=POMPA%20MERKEZ%C4%B0%20-%20PHS%20POMPA%20VE%20H%C4%B0DROFOR%20S%C4%B0STEMLER%C4%B0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1258683033.1784388542&uaa=x86&uab=64&uafvl=Not%253BA%253DBrand%3B8.0.0.0%7CChromium%3B150.0.7871.124%7CGoogle%2520Chrome%3B150.0.7871.124&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&_tu=CA&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS4QEAEQoqgRPVyKbkYZykfB3i0xG4aPNnVruVhukd39Zr_GYsrnTtaRatzxODaA34vAACpg0ND0EAeo0q31hmnv0jH7NVQq7243B2PX44PzGRcgR1Rr9Yc_ANrJOgCqlkeRZWH27X2Lknze3eDCCE9bvknZOg-9CirzGNSn4ln2LUR8Va0cMjtadKZrl-x1W1hr7cZEcsPqFaJ-id5f5pqQYldCHyWFvzsKczvtIDa841mD84gHukCNsvVdd3zjFIgp287DiSmSgjarVZfgzt52SvM1A7qdjE-6pobSJaDCuo9R4&random=576137284&rmt_tld=0&ipr=y"
+    },
+    {
+      "contentType": null,
+      "id": "345ea8048fbb8d67",
+      "name": "17640968309",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at IH (<anonymous>:1:41)\n    at <anonymous>:1:354",
+      "url": "https://www.google.com.tr/pagead/1p-user-list/17640968309/?random=1784388541804&cv=11&fst=1784386800000&bg=ffffff&guid=ON&async=1&gtm=45be67f0z89232076024za20gzb9232076024zd9232076024xea&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~118131810~118395335~118897920~118897930~119793972~119896803&u_w=1728&u_h=1152&url=https%3A%2F%2Fwww.pompamerkezi.com%2F&rcb=14&frm=0&tiba=POMPA%20MERKEZ%C4%B0%20-%20PHS%20POMPA%20VE%20H%C4%B0DROFOR%20S%C4%B0STEMLER%C4%B0&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1258683033.1784388542&uaa=x86&uab=64&uafvl=Not%253BA%253DBrand%3B8.0.0.0%7CChromium%3B150.0.7871.124%7CGoogle%2520Chrome%3B150.0.7871.124&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&_tu=CA&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS4QEAEQoqgRPVyKbkYZykfB3i0xG4aPNnVruVhukd39Zr_GYsrnTtaRatzxODaA34vAACpg0ND0EAeo0q31hmnv0jH7NVQq7243B2PX44PzGRcgR1Rr9Yc_ANrJOgCqlkeRZWH27X2Lknze3eDCCE9bvknZOg-9CirzGNSn4ln2LUR8Va0cMjtadKZrl-x1W1hr7cZEcsPqFaJ-id5f5pqQYldCHyWFvzsKczvtIDa841mD84gHukCNsvVdd3zjFIgp287DiSmSgjarVZfgzt52SvM1A7qdjE-6pobSJaDCuo9R4&random=576137284&rmt_tld=1&ipr=y"
+    }
+  ]
+}

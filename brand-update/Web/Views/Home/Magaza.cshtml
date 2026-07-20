@@ -1,0 +1,51 @@
+@model ShopViewModel
+@{
+    ViewData["Title"] = "Mağaza";
+    var products = Model.Urunler?.ToList() ?? [];
+    var categories = Model.Kategoriler ?? [];
+    var brands = Model.Markalar ?? [];
+    var selectedCategory = categories.FirstOrDefault(k => k.Id == Model.SeciliKategoriId);
+    var selectedBrand = brands.FirstOrDefault(marka => marka.Id == Model.SeciliMarkaId);
+    var heading = selectedCategory?.Ad ?? selectedBrand?.Ad ?? (string.IsNullOrWhiteSpace(ViewData["SearchTerm"]?.ToString()) ? "Tüm Ürünler" : $"“{ViewData["SearchTerm"]}” araması");
+}
+<section class="page-hero"><div class="site-container"><nav class="page-breadcrumb"><a href="/">Ana Sayfa</a><i class="bi bi-chevron-right"></i><span>Mağaza</span></nav><h1>@heading</h1><p>Profesyonel pompa ve hidrofor çözümlerini teknik özellikleriyle karşılaştırın.</p></div></section>
+
+<section class="listing-page">
+    <div class="site-container listing-layout">
+        <aside class="filter-panel" data-reveal>
+            <div class="filter-title"><i class="bi bi-funnel me-2"></i>KATEGORİLER</div>
+            <div class="filter-block category-filter-links">
+                <a class="@(Model.SeciliKategoriId is null && Model.SeciliMarkaId is null ? "active" : "")" asp-action="Magaza">Tüm Ürünler <span>@products.Count</span></a>
+                @foreach (var category in categories)
+                {
+                    <a class="@(Model.SeciliKategoriId == category.Id ? "active" : "")" asp-action="Magaza" asp-route-kategoriId="@category.Id">@category.Ad <i class="bi bi-chevron-right"></i></a>
+                }
+            </div>
+            <div class="filter-block"><h6>HIZLI ÜRÜN ARAMA</h6><form class="sidebar-search" asp-action="Magaza" method="get"><input name="q" value="@ViewData["SearchTerm"]" placeholder="Ürün adı..."><button type="submit" aria-label="Ara"><i class="bi bi-search"></i></button></form></div>
+            <div class="filter-support"><i class="bi bi-headset"></i><strong>Doğru ürünü bulamadınız mı?</strong><span>Teknik ekibimiz seçim yapmanıza yardımcı olsun.</span><a asp-action="Iletisim">Bize Danışın</a></div>
+        </aside>
+        <div>
+            <div class="sort-bar" data-reveal>
+                <div><h2>@heading</h2><span>@products.Count ürün listeleniyor</span></div>
+                <select class="form-select" data-product-sort aria-label="Ürün sıralama"><option value="default">Önerilen sıralama</option><option value="price-asc">Fiyat: Artan</option><option value="price-desc">Fiyat: Azalan</option><option value="name">Ürün adına göre</option></select>
+            </div>
+            @if (products.Count > 0)
+            {
+                <div class="row g-3 g-lg-4 product-grid" data-product-grid>
+                    @foreach (var product in products)
+                    {
+                        <div class="col-6 col-md-4" data-product-column data-reveal><partial name="_ProductCard" model="product" /></div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state"><i class="bi bi-search"></i><h3>Aradığınız ölçütlerde ürün bulunamadı</h3><p>Arama ifadenizi değiştirin veya tüm ürünleri inceleyin.</p><a class="btn btn-enes" asp-action="Magaza">TÜM ÜRÜNLER</a></div>
+            }
+            @if (selectedCategory is not null)
+            {
+                <div class="category-copy" data-reveal><h1>@selectedCategory.Ad</h1><p>@(string.IsNullOrWhiteSpace(selectedCategory.Aciklama) ? $"{selectedCategory.Ad} ürün grubunda ihtiyacınıza uygun, güvenilir ve verimli çözümleri Enes Teknik desteğiyle inceleyebilirsiniz." : selectedCategory.Aciklama)</p></div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,17 @@
+@using System.Globalization
+@model Sepet
+@{
+    ViewData["Title"] = "Güvenli Ödeme";
+    var total = Model.SepetItemleri.Sum(i => i.Urun.Fiyat * i.Miktar);
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+}
+<section class="checkout-page"><div class="site-container">
+    <div class="checkout-steps"><div class="done"><span><i class="bi bi-check"></i></span><strong>Teslimat</strong></div><i></i><div class="active"><span>2</span><strong>Ödeme</strong></div><i></i><div><span>3</span><strong>Onay</strong></div></div>
+    <div class="checkout-layout">
+        <div class="checkout-main content-card" data-reveal><span class="content-kicker">GÜVENLİ ÖDEME</span><h1>Kart bilgilerinizi girin</h1><p>Ödeme bilgileri yalnızca işlemin tamamlanması için kullanılır.</p>@if (TempData["PaymentError"] is not null) { <div class="validation-summary-errors">@TempData["PaymentError"]</div> }
+            <div class="payment-card-preview" data-card-preview><span class="card-chip"></span><strong data-card-number>•••• •••• •••• ••••</strong><div><span><small>KART SAHİBİ</small><b data-card-name>AD SOYAD</b></span><span><small>SON KULLANMA</small><b data-card-expiry>AA/YY</b></span></div></div>
+            <form asp-action="Tamamla" method="post" class="payment-form"><div class="form-field"><label for="cardNumber">Kart numarası</label><input class="form-control" id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" data-card-number-input required></div><div class="form-field"><label for="cardName">Kart üzerindeki isim</label><input class="form-control" id="cardName" name="cardName" autocomplete="cc-name" data-card-name-input required></div><div class="row g-3"><div class="col-6 form-field"><label for="expiry">Son kullanma</label><input class="form-control" id="expiry" name="expiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="AA/YY" data-card-expiry-input required></div><div class="col-6 form-field"><label for="cvv">Güvenlik kodu</label><input class="form-control" id="cvv" name="cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="CVV" required></div></div><button class="btn btn-enes w-100 py-3" type="submit">@total.ToString("N2", culture) TL ÖDE <i class="bi bi-lock-fill"></i></button></form>
+        </div>
+        <aside class="checkout-summary content-card" data-reveal><h2>ÖDEME ÖZETİ</h2><div class="summary-line"><span>@Model.SepetItemleri.Sum(i => i.Miktar) ürün</span><strong>@total.ToString("N2", culture) TL</strong></div><div class="summary-line"><span>Kargo</span><strong class="text-success">Ücretsiz</strong></div><div class="summary-total"><span><b>Ödenecek tutar</b><small>KDV dahil</small></span><strong>@total.ToString("N2", culture) TL</strong></div><div class="payment-assurance"><i class="bi bi-shield-check"></i><span><strong>Güvenli ödeme</strong><small>Kart bilgileriniz saklanmaz.</small></span></div><div class="payment-assurance"><i class="bi bi-lock"></i><span><strong>Şifreli bağlantı</strong><small>İşleminiz güvenle iletilir.</small></span></div></aside>
+    </div>
+</div></section>

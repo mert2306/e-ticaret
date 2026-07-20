@@ -1,0 +1,246 @@
+@using Enes_eTicaret.Business.Abstract
+@inject IUrunKategoriService KategoriService
+@{
+    var pageTitle = ViewData["Title"]?.ToString();
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "Index";
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var accountUrl = isAuthenticated ? Url.Action("Index", "Profil")! : Url.Action("Login", "Hesap")!;
+    var description = ViewData["MetaDescription"]?.ToString() ?? "Hidrofor, su pompası ve basınçlandırma sistemlerinde güvenilir ürünler ve teknik destek.";
+    var aktifKategoriler = (await KategoriService.GetActiveAsync()).ToList();
+    var ustKategoriler = aktifKategoriler.Where(kategori => kategori.UstKategoriId is null).ToList();
+    if (ustKategoriler.Count == 0)
+    {
+        ustKategoriler = aktifKategoriler;
+    }
+    var selectedCategory = Context.Request.Query["kategoriId"].ToString();
+    var categoryIsActive = !string.IsNullOrWhiteSpace(selectedCategory);
+    var bodyPage = currentController.Equals("Home", StringComparison.OrdinalIgnoreCase) && currentAction.Equals("Index", StringComparison.OrdinalIgnoreCase)
+        ? "home"
+        : currentController.ToLowerInvariant();
+}
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#143b89">
+    <title>@(string.IsNullOrWhiteSpace(pageTitle) ? "Enes Teknik ve Hidrofor" : ViewData["UseExactTitle"] as bool? == true ? pageTitle : $"{pageTitle} | Enes Teknik")</title>
+    <meta name="description" content="@description">
+    @if (!string.IsNullOrWhiteSpace(ViewData["MetaKeywords"]?.ToString()))
+    {
+        <meta name="keywords" content="@ViewData["MetaKeywords"]">
+    }
+    @if (!string.IsNullOrWhiteSpace(ViewData["CanonicalUrl"]?.ToString()))
+    {
+        <link rel="canonical" href="@ViewData["CanonicalUrl"]">
+        <meta property="og:url" content="@ViewData["CanonicalUrl"]">
+    }
+    <meta property="og:type" content="@(ViewData["CanonicalUrl"] == null ? "website" : "product")">
+    <meta property="og:title" content="@(string.IsNullOrWhiteSpace(pageTitle) ? "Enes Teknik ve Hidrofor" : pageTitle)">
+    <meta property="og:description" content="@description">
+    @if (!string.IsNullOrWhiteSpace(ViewData["OgImage"]?.ToString()))
+    {
+        <meta property="og:image" content="@ViewData["OgImage"]">
+    }
+    <link rel="icon" type="image/png" href="~/enes-theme/images/enes-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="~/enes-theme/css/theme.css" rel="stylesheet" asp-append-version="true">
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body data-page="@bodyPage" class="@(ViewData["BodyClass"]?.ToString())">
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+    <div class="top-phone-bar">
+        <span>TELEFON: <a href="tel:+905305427677">+90 530 542 76 77</a> &nbsp;/&nbsp; <a href="tel:+905417295800">+90 541 729 58 00</a></span>
+    </div>
+
+    <header class="desktop-header" data-site-header>
+        <div class="site-container">
+            <div class="brand-zone">
+                <div class="mini-brands"><a href="/Home/Magaza?q=Wilo">WILO</a><a href="/Home/Magaza?q=Aquamas">AQUAMAS</a><a href="/Home/Magaza?q=Coverco">COVERCO</a><a href="/Home/Magaza?q=Goulds">GOULDS PUMPS</a></div>
+                <a class="brand-logo" href="/" aria-label="Enes Teknik ve Hidrofor ana sayfa"><img src="~/enes-theme/images/enes-logo.png" alt="Enes Teknik ve Hidrofor"></a>
+            </div>
+            <div>
+                <div class="header-support">
+                    <a href="tel:+905305427677"><i class="bi bi-telephone-fill text-blue me-2"></i>Pompa Merkezi - 0530 542 76 77</a>
+                    <a class="whatsapp" href="https://wa.me/905305427677" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2"></i>Danışma Hattı</a>
+                </div>
+                <form class="search-form site-search" asp-controller="Home" asp-action="Magaza" method="get" role="search">
+                    <input name="q" type="search" value="@Context.Request.Query["q"]" placeholder="Ürünün adını ya da kategorisini yazınız" aria-label="Ürün ara">
+                    <button type="submit">ARA</button>
+                </form>
+            </div>
+            <div class="header-actions">
+                <a class="header-action" href="@accountUrl">
+                    <i class="bi bi-person-fill"></i>
+                    <strong>@(isAuthenticated ? "Hesabım" : "Giriş Yap")</strong>
+                    <small>@(isAuthenticated ? "Profil ve siparişler" : "Yeni Üyelik")</small>
+                </a>
+                <a class="header-action" asp-controller="Sepet" asp-action="Index">
+                    <span class="cart-icon-wrap"><i class="bi bi-cart3"></i>@await Component.InvokeAsync("CartCount")</span>
+                    <strong>Sepetim</strong><small>Ürünleri görüntüle</small>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-header" data-mobile-header>
+        <div class="site-container">
+            <button type="button" data-bs-toggle="offcanvas" data-bs-target="#menuCanvas" aria-label="Menü"><i class="bi bi-list"></i></button>
+            <a class="brand-logo" href="/"><img src="~/enes-theme/images/enes-logo.png" alt="Enes Teknik ve Hidrofor"></a>
+            <div class="mobile-actions">
+                <button type="button" data-bs-toggle="offcanvas" data-bs-target="#searchCanvas" aria-label="Arama"><i class="bi bi-search"></i></button>
+                <a asp-controller="Sepet" asp-action="Index" aria-label="Sepet"><span class="cart-icon-wrap"><i class="bi bi-cart3"></i>@await Component.InvokeAsync("CartCount")</span></a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="primary-nav" aria-label="Ana menü">
+        <div class="site-container">
+            <div class="primary-nav-links">
+                <div class="nav-item dropdown category-dropdown">
+                    <button class="category-toggle @(categoryIsActive ? "active" : "")" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
+                        KATEGORİLER
+                        <i class="bi bi-chevron-down category-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="dropdown-menu category-menu">
+                        <div class="category-menu-head">
+                            <span>ÜRÜN KATEGORİLERİ</span>
+                            <small>İhtiyacınıza göre keşfedin</small>
+                        </div>
+                        <a class="dropdown-item category-all @(currentController == "Home" && currentAction == "Magaza" && !categoryIsActive ? "active" : "")" asp-controller="Home" asp-action="Magaza">
+                            <span><i class="bi bi-boxes"></i>Tüm Ürünler</span><i class="bi bi-arrow-right"></i>
+                        </a>
+                        @foreach (var kategori in ustKategoriler)
+                        {
+                            <a class="dropdown-item category-parent @(selectedCategory == kategori.Id.ToString() ? "active" : "")" asp-controller="Home" asp-action="Magaza" asp-route-kategoriId="@kategori.Id">
+                                <span><i class="bi bi-droplet"></i>@kategori.Ad</span><i class="bi bi-chevron-right"></i>
+                            </a>
+                            @foreach (var altKategori in kategori.AltKategoriler.OrderBy(alt => alt.Sira).ThenBy(alt => alt.Ad))
+                            {
+                                <a class="dropdown-item category-child @(selectedCategory == altKategori.Id.ToString() ? "active" : "")" asp-controller="Home" asp-action="Magaza" asp-route-kategoriId="@altKategori.Id">@altKategori.Ad</a>
+                            }
+                        }
+                        @if (ustKategoriler.Count == 0)
+                        {
+                            <div class="category-empty">Kategoriler hazırlanıyor.</div>
+                        }
+                    </div>
+                </div>
+
+                <a class="primary-nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")" href="/">ANASAYFA</a>
+                <a class="primary-nav-link @(currentController == "Home" && currentAction == "Magaza" && !categoryIsActive ? "active" : "")" asp-controller="Home" asp-action="Magaza">MAĞAZA</a>
+                <a class="primary-nav-link @(currentController == "Home" && currentAction == "Markalar" ? "active" : "")" asp-controller="Home" asp-action="Markalar">MARKALAR</a>
+                <a class="primary-nav-link @(currentController == "Home" && currentAction == "Kampanyalar" ? "active" : "")" asp-controller="Home" asp-action="Kampanyalar">KAMPANYA</a>
+                <a class="primary-nav-link @(currentController == "Home" && currentAction == "Iletisim" ? "active" : "")" asp-controller="Home" asp-action="Iletisim">İLETİŞİM</a>
+                <a class="primary-nav-link @(currentController == "Home" && currentAction == "Hakkimizda" ? "active" : "")" asp-controller="Home" asp-action="Hakkimizda">HAKKIMIZDA</a>
+                <a class="appointment-nav" asp-controller="Home" asp-action="Iletisim" asp-fragment="contact-form"><i class="bi bi-calendar2-check"></i>RANDEVU AL</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="campaign-ticker" aria-label="Kampanya duyuruları">
+        <div class="ticker-track">
+            @for (var tickerCopy = 0; tickerCopy < 2; tickerCopy++)
+            {
+                <div class="ticker-group" aria-hidden="@(tickerCopy == 1 ? "true" : null)">
+                    <a class="ticker-item" asp-controller="Home" asp-action="Kampanyalar"><i class="bi bi-percent"></i>SEÇİLİ ÜRÜNLERDE AVANTAJLI FİYATLAR</a>
+                    <a class="ticker-item" asp-controller="Home" asp-action="Kampanyalar"><i class="bi bi-box-seam"></i>KAMPANYALI ÜRÜNLERDE ÜCRETSİZ KARGO</a>
+                    <a class="ticker-item" asp-controller="Home" asp-action="Iletisim"><i class="bi bi-headset"></i>UZMAN EKİPTEN ÜCRETSİZ ÜRÜN SEÇİM DESTEĞİ</a>
+                    <a class="ticker-item" asp-controller="Home" asp-action="Magaza"><i class="bi bi-droplet-fill"></i>YENİ NESİL HİDROFOR VE POMPA ÇÖZÜMLERİ</a>
+                    <a class="ticker-item" asp-controller="Home" asp-action="KargoTakibi"><i class="bi bi-truck"></i>16:00'A KADAR VERİLEN SİPARİŞLERDE AYNI GÜN KARGO</a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="menuCanvas" aria-labelledby="menuCanvasTitle">
+        <div class="offcanvas-header"><a class="brand-logo" href="/"><img src="~/enes-theme/images/enes-logo.png" alt="Enes Teknik"></a><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Kapat"></button></div>
+        <div class="offcanvas-body menu-list" id="menuCanvasTitle">
+            <button class="mobile-category-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileCategories" aria-expanded="false" aria-controls="mobileCategories">
+                <span>Kategoriler</span><i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="collapse mobile-category-list" id="mobileCategories">
+                <a asp-controller="Home" asp-action="Magaza"><i class="bi bi-boxes"></i>Tüm Ürünler</a>
+                @foreach (var kategori in ustKategoriler)
+                {
+                    <a class="mobile-category-parent" asp-controller="Home" asp-action="Magaza" asp-route-kategoriId="@kategori.Id"><i class="bi bi-droplet"></i>@kategori.Ad</a>
+                    @foreach (var altKategori in kategori.AltKategoriler.OrderBy(alt => alt.Sira).ThenBy(alt => alt.Ad))
+                    {
+                        <a class="mobile-category-child" asp-controller="Home" asp-action="Magaza" asp-route-kategoriId="@altKategori.Id">@altKategori.Ad</a>
+                    }
+                }
+            </div>
+            <a href="/">Anasayfa <i class="bi bi-chevron-right"></i></a>
+            <a asp-controller="Home" asp-action="Magaza">Mağaza <i class="bi bi-chevron-right"></i></a>
+            <a asp-controller="Home" asp-action="Markalar">Markalar <i class="bi bi-chevron-right"></i></a>
+            <a asp-controller="Home" asp-action="Kampanyalar">Kampanya <i class="bi bi-chevron-right"></i></a>
+            <a asp-controller="Home" asp-action="Iletisim">İletişim <i class="bi bi-chevron-right"></i></a>
+            <a asp-controller="Home" asp-action="Hakkimizda">Hakkımızda <i class="bi bi-chevron-right"></i></a>
+            <a class="mobile-appointment" asp-controller="Home" asp-action="Iletisim" asp-fragment="contact-form"><span><i class="bi bi-calendar2-check"></i>Randevu Al</span><i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+    <div class="offcanvas offcanvas-top" tabindex="-1" id="searchCanvas" aria-labelledby="searchCanvasTitle">
+        <div class="offcanvas-header"><h2 class="h5 mb-0" id="searchCanvasTitle">Ürün Ara</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Kapat"></button></div>
+        <div class="offcanvas-body"><form class="search-form" asp-controller="Home" asp-action="Magaza" method="get"><input name="q" type="search" placeholder="Ürünün adını veya kategorisini yazınız" autofocus><button type="submit">ARA</button></form></div>
+    </div>
+
+    @if (TempData["SuccessMessage"] is not null)
+    {
+        <div class="site-alert site-alert-success" data-auto-dismiss><i class="bi bi-check-circle-fill"></i><span>@TempData["SuccessMessage"]</span><button type="button" aria-label="Kapat"><i class="bi bi-x"></i></button></div>
+    }
+    @if (TempData["ErrorMessage"] is not null)
+    {
+        <div class="site-alert site-alert-error" data-auto-dismiss><i class="bi bi-exclamation-circle-fill"></i><span>@TempData["ErrorMessage"]</span><button type="button" aria-label="Kapat"><i class="bi bi-x"></i></button></div>
+    }
+
+    <main id="main-content">@RenderBody()</main>
+
+    <section class="feature-strip">
+        <div class="site-container"><div class="row g-0">
+            <div class="col-6 col-lg-3"><div class="feature-item"><i class="bi bi-truck"></i><div><strong>Aynı Gün Kargo</strong><span>Saat 16:00'a kadar verilen siparişler.</span></div></div></div>
+            <div class="col-6 col-lg-3"><div class="feature-item"><i class="bi bi-credit-card"></i><div><strong>Kredi Kartına Ödeme</strong><span>Esnek ve güvenli ödeme seçenekleri.</span></div></div></div>
+            <div class="col-6 col-lg-3"><div class="feature-item"><i class="bi bi-shield-check"></i><div><strong>Orijinal Ürün Garantisi</strong><span>Yetkili bayi güvencesiyle alışveriş.</span></div></div></div>
+            <div class="col-6 col-lg-3"><div class="feature-item"><i class="bi bi-headset"></i><div><strong>Uzman Destek</strong><span>Doğru ürün için teknik danışmanlık.</span></div></div></div>
+        </div></div>
+    </section>
+    <footer class="site-footer">
+        <div class="footer-news"><div class="site-container footer-news-grid">
+            <div><strong class="fs-5">E-Bülten</strong><br><span>Kampanya ve yeniliklerden ilk siz haberdar olun.</span></div>
+            <form class="newsletter-form" data-newsletter-form><input type="email" placeholder="E-posta adresiniz" aria-label="E-posta adresiniz" required><button type="submit">KAYDOL</button></form>
+            <div class="footer-social"><span>Bizi takip edin</span><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="https://wa.me/905305427677" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a></div>
+        </div></div>
+        <div class="footer-main"><div class="site-container"><div class="row g-4">
+            <div class="col-12 col-lg-4"><a class="brand-logo footer-logo" href="/"><img src="~/enes-theme/images/enes-logo.png" alt="Enes Teknik ve Hidrofor"></a><p>Hidrofor, pompa ve basınçlandırma sistemlerinde doğru ürünü teknik uzmanlıkla buluşturuyoruz.</p><a class="footer-contact" href="tel:+905305427677"><i class="bi bi-telephone-fill"></i> 0530 542 76 77</a></div>
+            <div class="col-6 col-lg-2 footer-links"><h5>ALIŞVERİŞ</h5><a asp-controller="Home" asp-action="Magaza">Tüm Ürünler</a><a asp-controller="Home" asp-action="Kampanyalar">Kampanyalar</a><a asp-controller="IstekListesi" asp-action="Index">Favorilerim</a><a asp-controller="Sepet" asp-action="Index">Sepetim</a></div>
+            <div class="col-6 col-lg-2 footer-links"><h5>KURUMSAL</h5><a asp-controller="Home" asp-action="Hakkimizda">Hakkımızda</a><a asp-controller="Home" asp-action="Blog">Blog</a><a asp-controller="Home" asp-action="Iletisim">İletişim</a><a asp-controller="Home" asp-action="KargoTakibi">Kargo Takibi</a></div>
+            <div class="col-6 col-lg-2 footer-links"><h5>SÖZLEŞMELER</h5><a asp-controller="Home" asp-action="Gizlilik">Gizlilik ve Güvenlik</a><a asp-controller="Home" asp-action="Kvkk">KVKK</a><a asp-controller="Home" asp-action="IptalIade">İptal ve İade</a><a asp-controller="Home" asp-action="MesafeliSatis">Mesafeli Satış</a></div>
+            <div class="col-6 col-lg-2 footer-links"><h5>HESABIM</h5><a href="@accountUrl">Profilim</a><a asp-controller="Profil" asp-action="Siparislerim">Siparişlerim</a><a asp-controller="Hesap" asp-action="Login">Giriş Yap</a><a asp-controller="Hesap" asp-action="Register">Üye Ol</a></div>
+        </div></div></div>
+        <div class="footer-bottom"><div class="site-container d-flex flex-wrap justify-content-between gap-2"><span>© @DateTime.Now.Year Enes Teknik. Tüm hakları saklıdır.</span><span>Teknik ihtiyaçlara güvenilir çözümler.</span></div></div>
+    </footer>
+
+    <nav class="mobile-tabbar" aria-label="Mobil hızlı menü">
+        <a class="@(currentController == "Home" && currentAction == "Index" ? "active" : "")" href="/"><i class="bi bi-house"></i><span>Ana Sayfa</span></a>
+        <a class="@(currentController == "Home" && currentAction == "Magaza" ? "active" : "")" asp-controller="Home" asp-action="Magaza"><i class="bi bi-grid"></i><span>Ürünler</span></a>
+        <button type="button" data-bs-toggle="offcanvas" data-bs-target="#searchCanvas"><i class="bi bi-search"></i><span>Ara</span></button>
+        <a class="@(currentController == "Sepet" ? "active" : "")" asp-controller="Sepet" asp-action="Index"><span class="tab-icon-cart"><i class="bi bi-cart3"></i>@await Component.InvokeAsync("CartCount")</span><span>Sepet</span></a>
+        <a class="@(currentController == "Hesap" || currentController == "Profil" ? "active" : "")" href="@accountUrl"><i class="bi bi-person"></i><span>Hesabım</span></a>
+    </nav>
+    <a class="floating-whatsapp" href="https://wa.me/905305427677" target="_blank" rel="noopener" aria-label="WhatsApp danışma hattı"><i class="bi bi-whatsapp"></i></a>
+
+    <div class="d-none">@Html.AntiForgeryToken()</div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/enes-theme/js/theme.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,12 @@
+@model Urun
+@{ ViewData["Title"] = "Yeni Site Ürünü"; }
+
+<div class="space-y-5">
+    <div><a asp-action="Index" class="text-sm font-medium text-blue-600 hover:text-blue-700"><i class="fas fa-arrow-left mr-2"></i>Ürünlere dön</a><h1 class="mt-3 text-2xl font-bold text-slate-900">Yeni site ürünü</h1></div>
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <partial name="_Form" model="Model" />
+        <div class="sticky bottom-0 mt-6 flex justify-end gap-3 rounded-xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur"><a asp-action="Index" class="rounded-lg bg-slate-100 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-200">İptal</a><button class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"><i class="fas fa-save mr-2"></i>Ürünü kaydet</button></div>
+    </form>
+    @await Component.InvokeAsync("AdminQuickCategoryCreate")
+    @await Component.InvokeAsync("AdminQuickBrandCreate")
+</div>

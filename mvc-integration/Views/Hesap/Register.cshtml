@@ -1,0 +1,21 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Üye Ol";
+    ViewData["BodyClass"] = "page-auth";
+}
+<section class="auth-page"><div class="site-container auth-shell auth-shell-register">
+    <div class="auth-visual" data-reveal><a class="brand-logo auth-logo" href="/"><img src="~/enes-theme/images/enes-logo.png" alt="Enes Teknik ve Hidrofor"></a><div><span class="content-kicker light">ENES TEKNİK ÜYELİĞİ</span><h1>Alışverişinizi daha kolay yönetin.</h1><p>Adresinizi kaydedin, siparişlerinizi izleyin ve favori ürünlerinize her cihazdan ulaşın.</p></div><div class="auth-benefits"><span><i class="bi bi-shield-check"></i> Güvenli hesap</span><span><i class="bi bi-truck"></i> Hızlı teslimat bilgisi</span><span><i class="bi bi-headset"></i> Uzman destek</span></div></div>
+    <div class="auth-form-side" data-reveal><div class="auth-form-wrap wide"><span class="content-kicker">YENİ ÜYELİK</span><h2>Hesabınızı oluşturun</h2><p>Bilgileriniz sipariş ve teslimat süreçlerinde kullanılacaktır.</p>
+        <form asp-action="Register" method="post"><div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+            <div class="row g-3"><div class="col-md-6 form-field"><label asp-for="FirstName">Ad</label><input asp-for="FirstName" class="form-control"><span asp-validation-for="FirstName"></span></div><div class="col-md-6 form-field"><label asp-for="LastName">Soyad</label><input asp-for="LastName" class="form-control"><span asp-validation-for="LastName"></span></div>
+            <div class="col-md-6 form-field"><label asp-for="Phone">Telefon</label><input asp-for="Phone" class="form-control" placeholder="05XX XXX XX XX"><span asp-validation-for="Phone"></span></div><div class="col-md-6 form-field"><label asp-for="City">Şehir</label><input asp-for="City" class="form-control"><span asp-validation-for="City"></span></div>
+            <div class="col-12 form-field"><label asp-for="Address">Açık adres</label><textarea asp-for="Address" class="form-control" rows="2"></textarea><span asp-validation-for="Address"></span></div>
+            <div class="col-12 form-field"><label asp-for="Email">E-posta adresi</label><div class="input-icon"><i class="bi bi-envelope"></i><input asp-for="Email" class="form-control" autocomplete="email"></div><span asp-validation-for="Email"></span></div>
+            <div class="col-md-6 form-field"><label asp-for="Password">Şifre</label><div class="input-icon"><i class="bi bi-lock"></i><input asp-for="Password" id="register-password" class="form-control" autocomplete="new-password"><button type="button" data-password-toggle="#register-password" aria-label="Şifreyi göster"><i class="bi bi-eye"></i></button></div><span asp-validation-for="Password"></span></div>
+            <div class="col-md-6 form-field"><label asp-for="ConfirmPassword">Şifre tekrarı</label><div class="input-icon"><i class="bi bi-lock"></i><input asp-for="ConfirmPassword" id="register-password-confirm" class="form-control" autocomplete="new-password"><button type="button" data-password-toggle="#register-password-confirm" aria-label="Şifreyi göster"><i class="bi bi-eye"></i></button></div><span asp-validation-for="ConfirmPassword"></span></div></div>
+            <label class="terms-check"><input type="checkbox" required> <span><a asp-controller="Home" asp-action="Gizlilik">Gizlilik koşullarını</a> ve <a asp-controller="Home" asp-action="MesafeliSatis">üyelik şartlarını</a> okudum, kabul ediyorum.</span></label>
+            <button class="btn btn-enes w-100 auth-submit" type="submit">HESAP OLUŞTUR <i class="bi bi-arrow-right"></i></button>
+        </form><p class="auth-switch">Zaten hesabınız var mı? <a asp-action="Login">Giriş yapın</a></p>
+    </div></div>
+</div></section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
